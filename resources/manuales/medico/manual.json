@@ -1,0 +1,218 @@
+{
+  "slug": "medico",
+  "titulo": "Manual del Médico especialista",
+  "subtitulo": "Expediente, diagnóstico, notas e impresos",
+  "audiencia": "perfil",
+  "perfiles": [
+    "medico"
+  ],
+  "version": "2026-10-28",
+  "resumen": "El trabajo del médico en el sistema es corto y concentrado: abrir el procedimiento de su paciente, revisar el preoperatorio, capturar la historia clínica y las notas, dar las indicaciones, hacer la receta y la nota de egreso, y firmar. El anestesiólogo además lleva la valoración preanestésica y la hoja trans-operatoria.",
+  "flujo": {
+    "recibe_de": "De Admisión, a través de la Lista de Trabajo. Esto conviene saberlo: si recepción no agendó ni guardó los datos, usted entra a Procedimientos y no encuentra nada. No es que el sistema esté fallando.",
+    "entrega_a": "A la paciente (su resultado, por portal o impreso) y al expediente, que es lo que sostiene la clínica ante una revisión."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Encontrar a su paciente",
+      "ruta": "Menú → Procedimientos",
+      "descripcion": "La Bandeja de Procedimientos de la izquierda es su lista de trabajo. Al elegir un renglón, a la derecha se abre el expediente completo de ese procedimiento.",
+      "pasos": [
+        "En el menú, haga clic en «Procedimientos».",
+        "La bandeja abre filtrada en HOY. Si busca algo de otro día, cambie la fecha «Desde» y haga clic en «Buscar Procedimientos».",
+        "También puede escribir el nombre de la paciente en la caja de búsqueda: encuentra por nombre o apellidos en cualquier orden.",
+        "Haga clic en el renglón. El expediente se abre a la derecha."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece ninguna paciente.",
+          "solucion": "Casi siempre es la fecha: la bandeja abre en hoy. Amplíe «Desde». Si aun así no está, recepción todavía no la ha capturado."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Técnica y hallazgos del procedimiento",
+      "ruta": "Expediente → pestaña «Diagnóstico»",
+      "descripcion": "La pestaña «Diagnóstico» es donde se captura la técnica, los hallazgos y la impresión diagnóstica del procedimiento. Puede escribir o dictar. Si la clínica tiene plantillas, puede cargar una y sólo ajustar lo que cambia.",
+      "pasos": [
+        "En el expediente, la primera pestaña es «Diagnóstico».",
+        "Si hay una plantilla que le sirva, elíjala en «Plantilla» y haga clic en «Cargar».",
+        "Escriba la técnica del procedimiento en la primera caja.",
+        "Escriba los hallazgos. Si prefiere dictar, haga clic en el botón «Dictar» de la derecha y hable con normalidad; revise siempre lo que transcribió antes de guardar.",
+        "Escriba la impresión diagnóstica.",
+        "Si va a repetir mucho este texto, guárdelo con «Guardar como plantilla» para la próxima.",
+        "Guarde."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Arriba aparece un aviso amarillo de «Preoperatorio incompleto».",
+          "solucion": "Le está diciendo qué falta (laboratorios, consentimiento, valoración preanestésica). No es un bloqueo, es un recordatorio: complételo o pida que lo completen antes de operar."
+        },
+        {
+          "problema": "El dictado transcribió mal un término.",
+          "solucion": "Corríjalo a mano antes de guardar. El dictado ahorra tiempo, no revisa: lo que quede escrito es lo que va a firmar."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Historia clínica y nota de ingreso",
+      "ruta": "Procedimientos → expediente → pestaña «Nota de ingreso»",
+      "descripcion": "La historia clínica estructurada (antecedentes heredofamiliares, personales patológicos y no patológicos, gineco-obstétricos, padecimiento actual, exploración física) vive en la pestaña «Nota de ingreso», junto con la nota de ingreso. Una vez finalizada es inmutable (NOM-004).",
+      "pasos": [
+        "Abra la pestaña «Nota de ingreso» del procedimiento.",
+        "Llene la historia clínica por secciones y guarde.",
+        "Escriba la nota de ingreso y haga clic en «Finalizar» cuando esté completa."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Necesito corregir una nota ya finalizada.",
+          "solucion": "No se edita: se hace una nota nueva (versión) que aclara. Así lo exige la NOM-004."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "Indicaciones médicas",
+      "ruta": "Procedimientos → expediente → pestaña «Post QX» → «Hoja de indicaciones médicas»",
+      "descripcion": "Las indicaciones se escriben en la pestaña «Post QX». A enfermería le llegan al instante en su kárdex, y queda constancia de quién se enteró y quién la aplicó, con la hora.",
+      "pasos": [
+        "Abra la pestaña «Post QX» y baje a «Hoja de indicaciones médicas».",
+        "Escriba las indicaciones, una por renglón (o díctelas con «Dictar indicaciones»), y haga clic en «Registrar». Cada renglón queda como una indicación aparte; si quiere que todo el texto sea una sola, elija «Una sola» antes de registrar.",
+        "Lo que escribe en «Tratamiento e indicaciones médicas» de la nota de evolución queda en la nota, no en esta hoja: para que enfermería las reciba, regístrelas aquí.",
+        "Para cancelar una indicación use «Suspender» y escriba el motivo.",
+        "Vea debajo de cada indicación quién la marcó «Enterado» y «Aplicada»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Enfermería dice que no ve mi indicación.",
+          "solucion": "Revise que la haya registrado con el botón «Registrar indicación»: si solo la escribió y no la registró, no se guardó."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Consentimientos informados",
+      "ruta": "Procedimientos → expediente → pestaña «Consentimientos»",
+      "descripcion": "Los consentimientos (procedimiento quirúrgico, anestesia, ingreso) se generan desde el expediente con el texto oficial de la clínica, que vive en «Doc. Legales». Al generarlo, el texto se COPIA al consentimiento de esa paciente: si después la clínica cambia la plantilla, los consentimientos ya firmados no cambian. El consentimiento nace «pendiente de firma» y se firma con la paciente y sus testigos. El consentimiento impreso antes de generarse también sale con el nombre de la paciente, el diagnóstico y el procedimiento de la cirugía.",
+      "pasos": [
+        "Abra la pestaña «Consentimientos». A la izquierda están los que ya tiene el procedimiento y su estado (pendiente o «Firmado»).",
+        "A la derecha, en «Generar consentimiento», elija el tipo (por ejemplo «Procedimiento quirúrgico»). El texto de la clínica se carga solo.",
+        "Revise lo que el sistema ya llenó —quién otorga (la paciente, si es mayor de edad), el diagnóstico y el procedimiento proyectado— y capture si el procedimiento es electivo o urgente, los riesgos más frecuentes, los beneficios y las alternativas. Si la paciente es menor de edad, escriba el nombre de quien la representa.",
+        "Haga clic en «Generar (pendiente de firma)».",
+        "Imprímalo con «Imprimir consentimientos», fírmelo con la paciente y los testigos, y registre la firma en el sistema."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El texto del consentimiento tiene un error.",
+          "solucion": "No lo corrija en el consentimiento de la paciente. Avise al administrador para que corrija la plantilla en «Doc. Legales»; los siguientes ya saldrán bien."
+        },
+        {
+          "problema": "El aviso amarillo de «Preoperatorio incompleto» sigue apareciendo.",
+          "solucion": "Lea qué falta: puede ser el consentimiento, un laboratorio o la valoración preanestésica. No es un bloqueo, es un recordatorio."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "Anestesia: valoración preanestésica y hoja trans-operatoria (anestesiólogo)",
+      "ruta": "Procedimientos → expediente → pestaña «Anestesia»",
+      "descripcion": "La pestaña «Anestesia» tiene tres partes, igual que los formatos de la clínica: la VALORACIÓN PREANESTÉSICA (ASA, Mallampati, ayuno, Caprini, técnica, medicación y plan), la HOJA TRANS-OPERATORIA (valoración y monitoreo pre-inducción, anestesia general o regional, signos y ventilación cada 5 minutos, fármacos, soluciones y hemocomponentes) y la RECUPERACIÓN con su Aldrete por intervalos. La gráfica de signos sale en el impreso.",
+      "pasos": [
+        "Abra la pestaña «Anestesia». Llene la valoración preanestésica: el semáforo de preoperatorio la toma en cuenta.",
+        "En la hoja trans-operatoria capture la valoración y el monitoreo pre-inducción y el tipo de anestesia.",
+        "Durante la cirugía, use «Toma +5 min» para agregar cada renglón de signos y ventilación.",
+        "Capture los fármacos, cristaloides, coloides, hemocomponentes y egresos.",
+        "Al terminar, firme y finalice. El impreso sale en «Imprimir» → hoja de anestesia."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El aviso de «Preoperatorio incompleto» no se quita.",
+          "solucion": "Lea qué falta en el aviso. La valoración preanestésica cuenta cuando tiene plan anestésico capturado."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "Receta e indicaciones al alta",
+      "ruta": "Procedimientos → expediente → pestaña «Recetas e Indicaciones»",
+      "descripcion": "La receta se arma renglón por renglón (medicamento, presentación, dosis, vía, frecuencia, duración y cantidad). Abajo va la HOJA DE INDICACIONES AL ALTA: dieta, actividad física, cuidado de la herida, signos de alarma, próxima cita y contacto de urgencia. Al finalizar queda inmutable; un cambio es una «Nueva versión».",
+      "pasos": [
+        "Abra «Recetas e Indicaciones». Escriba el diagnóstico.",
+        "Llene el primer renglón de medicamento; con «+ Agregar medicamento» agrega más. Para medicamento controlado, elija el producto del catálogo (es obligatorio).",
+        "Escriba las indicaciones generales y la hoja de indicaciones al alta.",
+        "Haga clic en «Guardar» y, cuando esté lista, en «Finalizar».",
+        "Imprímala desde «Imprimir» → Receta."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Necesito cambiar una receta finalizada.",
+          "solucion": "Use «Nueva versión» en la receta de la derecha. La anterior se conserva."
+        }
+      ]
+    },
+    {
+      "id": "cap-10",
+      "titulo": "Nota de egreso",
+      "ruta": "Procedimientos → expediente → pestaña «Nota de egreso»",
+      "descripcion": "La nota de egreso resume la estancia y el estado al alta. Si la paciente pasó por recuperación, el impreso toma el Aldrete de SALIDA que registró enfermería.",
+      "pasos": [
+        "Abra la pestaña «Nota de egreso».",
+        "Capture el estado de alta, el resumen y el plan.",
+        "Finalice e imprima desde «Imprimir» → Nota de egreso."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El impreso no trae el Aldrete.",
+          "solucion": "Enfermería aún no autoriza el egreso de recuperación. Pídales que lo cierren."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Antes / Después y fotografías",
+      "ruta": "Expediente → pestañas «Fotografías» y «Antes / Después»",
+      "descripcion": "Las fotos clínicas viven en «Fotografías». El par preoperatorio/postoperatorio vive aparte, en «Antes / Después». Regla de la casa: ese par NO se imprime con el expediente. Es material sensible y se maneja aparte a propósito.",
+      "pasos": [
+        "En el expediente, use las flechas ‹ › de los extremos de la fila de pestañas para moverse hasta encontrarlas.",
+        "En «Fotografías» suba las imágenes clínicas del procedimiento.",
+        "En «Antes / Después» suba el par preoperatorio y postoperatorio.",
+        "Si no ve la pestaña «Antes / Después», es un permiso: pídalo al administrador."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparece la pestaña.",
+          "solucion": "Es una capacidad marcada como sensible y no viene encendida para todos. La enciende el administrador en Perfiles de acceso."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Imprimir del expediente",
+      "ruta": "Expediente → botón «Imprimir» de arriba a la derecha",
+      "descripcion": "Un solo menú da todos los impresos del expediente: ficha de identificación, hoja de ingreso, notas de ingreso, preoperatoria, quirúrgica, postoperatoria y de egreso, hoja de anestesia, cirugía segura, recetas y más. Todos salen con el membrete de la clínica y su folio. El encabezado de cada documento nombra como «Médico tratante» a quien REALIZA el procedimiento —el cirujano asignado en AgendaQX— y, cuando es otra persona, indica debajo quién refiere. Hasta el 02-sep-2026 todos los impresos decían «A quien corresponda» aunque la cirugía tuviera cirujano asignado. Desde el 02-sep-2026 la hoja de diagnóstico vuelve a llevar el código QR del portal de resultados: la paciente lo escanea y consulta su documento en línea.",
+      "pasos": [
+        "En el expediente, haga clic en el botón «Imprimir» de arriba a la derecha (el que tiene el icono de impresora).",
+        "Se despliega la lista completa de documentos. Elija el que necesita.",
+        "El documento abre listo para imprimir o guardar como PDF.",
+        "Para RECETAS DE MEDICAMENTO CONTROLADO: se imprimen siempre, porque el registro es obligatorio. Cada receta controlada que se finaliza deja su asiento automático en el Libro de controlados."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El impreso sale sin datos de la clínica.",
+          "solucion": "Avise al administrador: la identidad se toma de Configuración, y si algo falta ahí, falta en todos los impresos a la vez."
+        },
+        {
+          "problema": "Falta la firma.",
+          "solucion": "La firma digital se carga una sola vez en el expediente del médico, en Menú → Médicos. Pídalo al administrador y queda para todos los documentos."
+        },
+        {
+          "problema": "El impreso sigue diciendo «A QUIEN CORRESPONDA».",
+          "solucion": "Significa que el procedimiento no tiene cirujano asignado en la agenda ni médico capturado en la lista de trabajo. Asigne el cirujano en AgendaQX y vuelva a generar el documento."
+        }
+      ]
+    }
+  ]
+}

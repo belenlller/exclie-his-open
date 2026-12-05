@@ -1,0 +1,207 @@
+{
+  "slug": "enfermera-quirurgica",
+  "titulo": "Manual de Enfermera quirúrgica",
+  "subtitulo": "Programar cirugía, cirugía segura, insumos e implantes",
+  "audiencia": "perfil",
+  "perfiles": [
+    "enfermera-quirurgica"
+  ],
+  "version": "2026-10-28",
+  "resumen": "La enfermera quirúrgica arma el quirófano: programa la cirugía en la agenda, revisa consentimientos y preoperatorios, corre la lista de cirugía segura, lleva el registro trans-operatorio (cuenta de materiales), carga los insumos que se usaron, registra los implantes y entrega a recuperación.",
+  "flujo": {
+    "recibe_de": "De Admisión (la paciente agendada) y del médico (qué se va a hacer y qué se necesita).",
+    "entrega_a": "A enfermería de recuperación, y al almacén a través del consumo cargado."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Programar una cirugía en AgendaQX",
+      "ruta": "Menú → AgendaQX",
+      "descripcion": "AgendaQX es el calendario de quirófano. Cada columna es una sala y cada bloque una cirugía. Aquí sólo aparecen los servicios marcados como «Es QX» en el catálogo: si una cirugía no aparece para programarla, es eso.",
+      "pasos": [
+        "En el menú, haga clic en «AgendaQX».",
+        "Arriba elija la vista: Día, Semana, Mes o Recurso. «Recurso» es la más útil para el día: enseña una columna por quirófano.",
+        "Haga clic en el botón verde de la izquierda «+ Programar Cirugía».",
+        "Busque a la paciente y elija el servicio quirúrgico, la unidad, el quirófano y la dependencia.",
+        "Llene el EQUIPO QUIRÚRGICO: cirujano principal, ayudante, anestesiólogo, instrumentista y circulante.",
+        "Elija la prioridad, el ASA, la hora de inicio y la duración estimada.",
+        "Haga clic en «Programar». El bloque aparece en la columna del quirófano elegido, como «Por confirmar»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La agenda sale sin columnas.",
+          "solucion": "No hay quirófanos activos en la unidad elegida. Revise el selector de unidad de arriba y avise al administrador."
+        },
+        {
+          "problema": "El servicio no aparece para programarlo.",
+          "solucion": "Le falta la marca «Es QX» en el catálogo de servicios. Lo corrige el administrador; el sistema rechaza la agenda equivocada a propósito."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Ver la agenda del quirófano",
+      "ruta": "Menú → AgendaQX → vista Semana o Mes",
+      "descripcion": "Antes de programar conviene ver la ocupación. Cada bloque es una cirugía con su hora, su paciente y su servicio; el color puede ser por quirófano o por estatus.",
+      "pasos": [
+        "En AgendaQX elija «Semana» o «Mes» arriba.",
+        "Use ‹ › y «Hoy» para moverse entre fechas.",
+        "En «Color por» elija «Quirófano» o «Estatus».",
+        "Haga clic en un bloque para ver o editar la cirugía."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo cirugías que sé que existen.",
+          "solucion": "Revise el selector de unidad de la barra de arriba y la fecha."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "Consentimientos informados",
+      "ruta": "Procedimientos → expediente → pestaña «Consentimientos»",
+      "descripcion": "Los consentimientos (procedimiento quirúrgico, anestesia, ingreso) se generan desde el expediente con el texto oficial de la clínica, que vive en «Doc. Legales». Al generarlo, el texto se COPIA al consentimiento de esa paciente: si después la clínica cambia la plantilla, los consentimientos ya firmados no cambian. El consentimiento nace «pendiente de firma» y se firma con la paciente y sus testigos. El consentimiento impreso antes de generarse también sale con el nombre de la paciente, el diagnóstico y el procedimiento de la cirugía.",
+      "pasos": [
+        "Abra la pestaña «Consentimientos». A la izquierda están los que ya tiene el procedimiento y su estado (pendiente o «Firmado»).",
+        "A la derecha, en «Generar consentimiento», elija el tipo (por ejemplo «Procedimiento quirúrgico»). El texto de la clínica se carga solo.",
+        "Revise lo que el sistema ya llenó —quién otorga (la paciente, si es mayor de edad), el diagnóstico y el procedimiento proyectado— y capture si el procedimiento es electivo o urgente, los riesgos más frecuentes, los beneficios y las alternativas. Si la paciente es menor de edad, escriba el nombre de quien la representa.",
+        "Haga clic en «Generar (pendiente de firma)».",
+        "Imprímalo con «Imprimir consentimientos», fírmelo con la paciente y los testigos, y registre la firma en el sistema."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El texto del consentimiento tiene un error.",
+          "solucion": "No lo corrija en el consentimiento de la paciente. Avise al administrador para que corrija la plantilla en «Doc. Legales»; los siguientes ya saldrán bien."
+        },
+        {
+          "problema": "El aviso amarillo de «Preoperatorio incompleto» sigue apareciendo.",
+          "solucion": "Lea qué falta: puede ser el consentimiento, un laboratorio o la valoración preanestésica. No es un bloqueo, es un recordatorio."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Lista de cirugía segura",
+      "ruta": "Expediente → pestaña «Cirugía segura»",
+      "descripcion": "La lista de verificación de cirugía segura, con su formato de impresión. Se llena en los tres momentos (entrada, pausa quirúrgica y salida). NOTA: esta pestaña no tiene dictado, y es a propósito — dictar la casilla que previene un oblito sería seguridad de papel. Se palomea a conciencia, una por una.",
+      "pasos": [
+        "En el expediente, use las flechas ‹ › de la fila de pestañas hasta «Cirugía segura».",
+        "Palomee cada punto en su momento, no todos al final.",
+        "Guarde.",
+        "Imprímala desde el botón «Imprimir» → «Cirugía segura (checklist)» y archívela con el expediente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Se me olvidó llenarla en el momento.",
+          "solucion": "Llénela con la verdad de lo que pasó, no la rellene para que se vea completa. Una lista falsa es peor que una incompleta."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Registro trans-operatorio: la cuenta de materiales",
+      "ruta": "Procedimientos → expediente → pestaña «Enfermería» → «+ Agregar registro trans-operatorio»",
+      "descripcion": "Es la versión digital de la hoja de cuenta trans-operatoria: gasas, compresas, instrumental y agujas al inicio y al cierre, medicamentos, muestras enviadas a patología e incidentes. Se llena en la misma hoja de enfermería del turno.",
+      "pasos": [
+        "Abra la pestaña «Enfermería» del procedimiento.",
+        "En «Nueva hoja de enfermería» haga clic en «+ Agregar registro trans-operatorio».",
+        "Capture la cuenta inicial y la final de cada material; deben coincidir antes de cerrar.",
+        "Anote los medicamentos, las muestras y cualquier incidente.",
+        "Haga clic en «Registrar hoja»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La cuenta final no coincide con la inicial.",
+          "solucion": "No cierre la hoja ajustando el número: avise al cirujano en ese momento y anote lo que se hizo como incidente."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Insumos consumidos e implantes",
+      "ruta": "Expediente → pestañas «Insumos Consumidos» e «Implantes»",
+      "descripcion": "Lo que se usó en la cirugía se carga en «Insumos Consumidos». Los implantes van aparte, en «Implantes», con su lote y su tarjeta: es lo que permite saber qué se le puso a quién si el fabricante emite una alerta.",
+      "pasos": [
+        "En el expediente, abra la pestaña «Insumos Consumidos» y capture todo lo que se usó, con su lote.",
+        "Abra la pestaña «Implantes» y registre cada implante: marca, modelo, lote y caducidad.",
+        "Desde el botón «Imprimir» puede sacar la «Tarjeta de implante» para la paciente y el expediente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El implante no está en el catálogo.",
+          "solucion": "Avise a almacén para darlo de alta. No lo capture como «otro»: la trazabilidad del implante es de lo primero que se revisa."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "Recuperación (UCPA) y escala de Aldrete",
+      "ruta": "Procedimientos → expediente → pestaña «Anestesia» → bloque «Recuperación post-anestésica (UCPA)»",
+      "descripcion": "La recuperación se registra en el mismo expediente, al final de la pestaña «Anestesia». Se llena por INTERVALOS, igual que el formato de papel de la clínica: entrada, cada 30 minutos hasta 5 horas (30 min, 1 h, 1 h 30… 5 h) y salida. La hoja impresa trae los recuadros de todos los cortes aunque estén vacíos. En cada intervalo se califica la escala de Aldrete, el dolor (EVA 0-10) y los signos. El sistema suma el Aldrete solo y lo compara con el mínimo de la clínica (8 por omisión). El Aldrete de SALIDA es el que después se imprime en la nota de egreso.",
+      "pasos": [
+        "Abra el procedimiento de la paciente y vaya a la pestaña «Anestesia» (use las flechas ‹ › de la fila de pestañas).",
+        "Baje hasta «Recuperación post-anestésica (UCPA)». Capture la hora de ingreso al área, el número de habitación, el acceso venoso (sitio y calibre), la sonda Foley y el drenaje si los hay.",
+        "Haga clic en «+ Intervalo» cada vez que le toque valorar. El sistema propone el siguiente corte del formato (entrada · cada 30 min hasta 5 h · salida).",
+        "Califique cada rubro del Aldrete, el dolor y los signos del intervalo. El total lo calcula el sistema.",
+        "Escriba la nota de enfermería y haga clic en «Firmar nota». El anestesiólogo hace lo mismo con la nota anestésica.",
+        "Haga clic en «Guardar recuperación» cuantas veces quiera mientras la paciente esté en el área.",
+        "Cuando el médico autorice la salida, capture quién autoriza (si lo deja vacío queda el usuario actual) y haga clic en «Autorizar egreso y finalizar». Desde ese momento el registro queda inmutable."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El Aldrete de salida quedó por debajo de 8 y el sistema dejó guardar.",
+          "solucion": "Es a propósito: el sistema avisa pero no bloquea, porque el médico puede indicar otra cosa en el expediente. Si la paciente sale con menos de 8, debe quedar escrita la indicación del médico."
+        },
+        {
+          "problema": "No veo la pestaña «Anestesia».",
+          "solucion": "Es un permiso del perfil. Pídale al administrador que se la encienda en Perfiles de acceso (capacidad «Anestesia»)."
+        },
+        {
+          "problema": "Ya autoricé el egreso y me faltó un dato.",
+          "solucion": "El registro finalizado no se edita (NOM-004). Anote la aclaración en una nota de enfermería nueva, con la hora real."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Bitácoras del área",
+      "ruta": "Menú → Bitácoras",
+      "descripcion": "Las bitácoras son el registro diario por área: quirófano, recuperación, CEYE, esterilización, RPBI, temperaturas, incidentes. Usted captura la bitácora del área que le toca. La jefa de enfermería revisa y complementa. Las llena quien esté a cargo en el momento, con su criterio; el sistema no exige un formato rígido porque lo que importa es que quede el hecho y quién lo anotó.",
+      "pasos": [
+        "En el menú, haga clic en «Bitácoras».",
+        "Arriba están las áreas. Haga clic en la suya para filtrar.",
+        "Para anotar, use el botón de captura y escriba el hecho: qué pasó, a qué hora, qué se hizo.",
+        "Puede adjuntar una foto o un documento si hace falta (por ejemplo, la tira de la autoclave).",
+        "Guarde. El asiento queda con su nombre y su hora: por eso no se presta la sesión.",
+        "La FIRMA final la ponen el médico y la jefa de enfermería. Es firma digital dentro del sistema; no hace falta imprimir para firmar a mano."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No encuentro mi área en la lista.",
+          "solucion": "Las áreas que trae el sistema están marcadas como PROVISIONALES: son una suposición razonable mientras enfermería y biomédica entregan la clasificación definitiva. Si falta la suya, pídala al administrador: se da de alta en «Áreas»."
+        },
+        {
+          "problema": "Me equivoqué en un asiento ya guardado.",
+          "solucion": "No lo borre. Anote otro asiento aclarando el error. Una bitácora que se puede borrar no sirve como constancia de nada, y es justo para eso que existe."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "CEYE y esterilización",
+      "ruta": "Menú → Inventarios → pestaña «CEYE»",
+      "descripcion": "La pestaña CEYE lleva los paquetes y el instrumental que se esterilizan, con sus ciclos. Los impresos de material estéril e indicadores de esterilización salen del menú «Imprimir» del expediente.",
+      "pasos": [
+        "En el menú haga clic en «Inventarios» y luego en la pestaña «CEYE».",
+        "Registre cada ciclo con su equipo, carga e indicadores.",
+        "Para la hoja de material estéril de una cirugía, abra el procedimiento → «Imprimir» → el impreso de CEYE."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo la pestaña CEYE.",
+          "solucion": "Es un permiso de Inventarios; pídalo al administrador."
+        }
+      ]
+    }
+  ]
+}

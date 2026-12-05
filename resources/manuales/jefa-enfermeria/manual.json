@@ -1,0 +1,110 @@
+{
+  "slug": "jefa-enfermeria",
+  "titulo": "Manual de Jefa de enfermería",
+  "subtitulo": "Revisar, complementar y firmar; expediente e inventarios",
+  "audiencia": "perfil",
+  "perfiles": [
+    "jefa-enfermeria"
+  ],
+  "version": "2026-10-19",
+  "resumen": "La jefatura de enfermería hace todo lo del puesto de enfermería y además tres cosas propias: ve los inventarios, sube documentos al expediente clínico, y revisa, complementa y firma las bitácoras de todas las áreas.",
+  "flujo": {
+    "recibe_de": "De todo el equipo de enfermería: sus notas, sus cargos y sus bitácoras.",
+    "entrega_a": "A la dirección y a quien audite: la firma de la jefatura es la que cierra las bitácoras y la que sostiene que lo anotado fue revisado."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Revisar, complementar y firmar bitácoras",
+      "ruta": "Menú → Bitácoras",
+      "descripcion": "A diferencia del resto de enfermería, usted ve TODAS las áreas. Su trabajo aquí no es capturar de cero: es revisar lo que anotaron, completar lo que falte y firmar. La firma final de una bitácora la ponen el médico y la jefa de enfermería, y es digital: no hace falta imprimir para firmar a mano.",
+      "pasos": [
+        "En el menú, haga clic en «Bitácoras».",
+        "Deje el filtro en «Todas» para ver el conjunto, o elija un área concreta.",
+        "Use el rango de fechas y el buscador por título, contenido o responsable.",
+        "Abra un asiento, complételo si hace falta y fírmelo.",
+        "Para el expediente físico, use el botón «Imprimir» de arriba a la derecha."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Falta un área que la clínica sí lleva.",
+          "solucion": "Las áreas sembradas están marcadas como PROVISIONALES a la espera de la clasificación definitiva de enfermería y biomédica. Cuando la tengan, se capturan en «Áreas» y se les quita la marca."
+        },
+        {
+          "problema": "Un asiento tiene un error de fondo.",
+          "solucion": "No se borra. Se complementa con otro asiento que aclare. Lo que da valor a la bitácora es justamente que no se pueda maquillar."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Subir documentos al expediente clínico",
+      "ruta": "Expediente → pestaña «Archivos del paciente (adjuntos)»",
+      "descripcion": "Estudios de laboratorio, consentimientos escaneados, hojas externas. Es la pestaña que centraliza lo que llega en papel y tiene que quedar en el expediente.",
+      "pasos": [
+        "Abra el procedimiento de la paciente en «Procedimientos».",
+        "Use las flechas ‹ › de la fila de pestañas hasta «Archivos del paciente (adjuntos)».",
+        "Suba el archivo (PDF o imagen) y póngale un nombre que se entienda dentro de seis meses.",
+        "Guarde."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El archivo pesa demasiado.",
+          "solucion": "Escanee en blanco y negro o baje la resolución. Un consentimiento no necesita calidad fotográfica."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Consultar inventarios",
+      "ruta": "Menú → Inventarios",
+      "descripcion": "Usted ve los inventarios para saber con qué se cuenta, sobre todo el stock crítico antes de una jornada quirúrgica cargada. La captura de entradas y las órdenes de compra son de almacén.",
+      "pasos": [
+        "En el menú, haga clic en «Inventarios».",
+        "Mire el recuadro «STOCK CRÍTICO (BAJO MÍNIMO)» de arriba.",
+        "Revise la pestaña «Por caducar» antes de programar la semana."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Falta insumo para mañana.",
+          "solucion": "Avise a almacén para que genere la orden de compra. Desde este puesto se ve el faltante, pero la orden la levanta almacén."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Supervisar el expediente de enfermería",
+      "ruta": "Procedimientos → expediente → pestañas «Enfermería», «Kárdex» y «Anestesia»",
+      "descripcion": "La jefa de enfermería tiene acceso a todo lo que captura su equipo: hoja por turno, registro clínico, kárdex, indicaciones médicas (con quién marcó «Enterado» y «Aplicada») y la recuperación con su Aldrete. Revise que cada indicación tenga su constancia y que el Aldrete de salida esté completo antes del egreso.",
+      "pasos": [
+        "Abra el procedimiento y recorra «Enfermería», «Kárdex» y «Anestesia».",
+        "En la hoja de indicaciones médicas, verifique que cada una tenga «Enterado» y «Aplicada».",
+        "En recuperación, verifique los intervalos y el Aldrete de salida.",
+        "Imprima la hoja completa con «Imprimir hoja» para el expediente físico."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Encuentro un dato mal capturado por alguien del equipo.",
+          "solucion": "Pídale a quien lo capturó que lo anule con motivo y capture el correcto. Así queda la huella de quién corrigió."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Camas y carro rojo",
+      "ruta": "Menú → Inventarios → pestaña «Camas / Carro rojo»",
+      "descripcion": "Aquí se ve qué cama está ocupada y por quién, y se lleva el control del carro rojo.",
+      "pasos": [
+        "En Inventarios, abra la pestaña «Camas / Carro rojo».",
+        "La cama se asigna desde la pestaña «Enfermería» del procedimiento («Asignar»).",
+        "Revise el carro rojo y registre su revisión."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Una cama sigue ocupada y la paciente ya se fue.",
+          "solucion": "Libérela desde el procedimiento de la paciente, al darla de alta."
+        }
+      ]
+    }
+  ]
+}

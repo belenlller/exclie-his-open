@@ -1,0 +1,46 @@
+{
+  "slug": "checador-kiosco",
+  "titulo": "Cómo checo mi entrada y mi salida",
+  "subtitulo": "Hojita corta para TODO el personal, del almacén al médico especialista",
+  "audiencia": "todos",
+  "perfiles": [],
+  "version": "2026-10-19",
+  "resumen": "Esta hojita no pertenece a ningún cuadernillo de puesto: la ve todo el mundo, del almacén al médico especialista. Es una decisión de producto (29-ago-2026): «es bueno para saber los movimientos de la clínica». Son dos minutos de lectura y explica lo único que hay que saber del kiosco del mostrador.",
+  "flujo": {
+    "recibe_de": "De usted mismo: la checada la hace la persona, no un supervisor.",
+    "entrega_a": "Al módulo de Personal → Asistencia, que es donde se arma el registro de jornada del art. 132 de la Ley Federal del Trabajo."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Checar en la tableta del mostrador",
+      "ruta": "Tableta del mostrador (no se entra desde el menú del sistema)",
+      "descripcion": "El kiosco es una tableta encendida todo el día sobre el mostrador. NO pide usuario ni contraseña, y eso es a propósito: la usan muchas personas seguidas, así que cada checada se identifica con SU PIN de 4 dígitos, no con una sesión abierta. Usted no elige si es entrada o salida: el sistema lo deduce de su última checada.",
+      "pasos": [
+        "Acérquese a la tableta del mostrador. En la pantalla hay un reloj grande y un teclado numérico.",
+        "Si su clínica tiene más de una unidad, revise primero el selector «Unidad» de arriba: tiene que decir la unidad donde usted está. Si dice otra, su checada se registra en el lugar equivocado.",
+        "Teclee sus 4 dígitos. Aparecen como puntos negros y no como números: la tableta está a la vista de la sala de espera.",
+        "No hay botón de «aceptar»: al cuarto dígito se envía sola.",
+        "Espere el recuadro verde con su nombre y la hora. Ése es su comprobante de que quedó registrada."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Tecleó mal y quiere corregir.",
+          "solucion": "«←» borra el último dígito y «Borrar» borra los cuatro. Mientras no complete el cuarto dígito no se envía nada."
+        },
+        {
+          "problema": "Sale un recuadro rojo y no reconoce su PIN.",
+          "solucion": "Revise el selector de unidad: su PIN solo vale en la unidad donde está dado de alta. Si la unidad es la correcta, no siga intentando —el sistema bloquea por intentos repetidos— y avise a quien lleva Personal."
+        },
+        {
+          "problema": "La tableta no muestra el reloj ni el teclado.",
+          "solucion": "El kiosco depende de una bandera que el administrador enciende en Configuración. Si está apagada, la dirección del checador simplemente no existe. No es una falla de la tableta: avise al administrador."
+        },
+        {
+          "problema": "Olvidó checar la salida.",
+          "solucion": "No intente compensarlo checando al día siguiente: la corrección se hace en Personal → Incidencias, con quien lleva el módulo. Una checada fuera de lugar ensucia el registro de jornada de toda la semana."
+        }
+      ]
+    }
+  ]
+}

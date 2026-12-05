@@ -1,0 +1,184 @@
+{
+  "slug": "enfermeria",
+  "titulo": "Manual de Enfermería (recuperación y hospitalaria)",
+  "subtitulo": "Cargos de insumos, notas del expediente y bitácoras",
+  "audiencia": "perfil",
+  "perfiles": [
+    "enfermeria"
+  ],
+  "version": "2026-10-28",
+  "resumen": "Enfermería de recuperación y hospitalaria trabaja sobre pacientes que ya pasaron por quirófano. En el sistema lleva la hoja de enfermería y el registro clínico (signos, líquidos, sondas, soluciones), el kárdex, atiende las indicaciones médicas, registra la recuperación con el Aldrete, carga lo que se consume y lleva la bitácora de su área.",
+  "flujo": {
+    "recibe_de": "De la enfermera quirúrgica y del médico, cuando la paciente pasa a recuperación u hospitalización.",
+    "entrega_a": "Al expediente y al almacén: lo que usted carga es lo que se descuenta y lo que se cobra."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Ver a sus pacientes",
+      "ruta": "Menú → Procedimientos",
+      "descripcion": "Usted ve la información general de la paciente, la programación y la hospitalización. Desde el expediente del procedimiento llega a todo lo demás.",
+      "pasos": [
+        "En el menú, haga clic en «Procedimientos».",
+        "Amplíe la fecha «Desde» si busca a alguien de días anteriores, y haga clic en «Buscar Procedimientos».",
+        "Haga clic en el renglón de su paciente para abrir el expediente a la derecha.",
+        "Las pestañas del expediente se recorren con las flechas ‹ › de los extremos de la fila."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo a la paciente.",
+          "solucion": "Revise la fecha del filtro y el selector de unidad de la barra de arriba. Son las dos causas de casi todos los casos."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "La hoja de enfermería y el registro clínico (signos, nota PAE, sondas, soluciones)",
+      "ruta": "Procedimientos → expediente → pestaña «Enfermería»",
+      "descripcion": "La pestaña «Enfermería» tiene dos partes. Arriba, la HOJA DE ENFERMERÍA por turno (matutino, vespertino, nocturno): signos, medicamentos administrados, ingresos y egresos, dolor, riesgo de caídas y observaciones. Abajo, el REGISTRO CLÍNICO DE ENFERMERÍA, que es la versión digital de las hojas de la clínica: gráfica horaria de signos vitales, la nota de enfermería con PAE (valoración, diagnóstico de enfermería, objetivo, intervenciones y evaluación), sondas y catéteres, y soluciones parenterales y hemoderivados. El control de líquidos del registro clínico ya no se captura (lo pidió la clínica el 27-oct-2026): si un procedimiento ya lo tenía, se sigue viendo con su balance y sale en la hoja impresa. Cada renglón queda con su autor y su hora. Un dato equivocado NO se edita: se anula con motivo y queda tachado en la hoja impresa.",
+      "pasos": [
+        "Arriba de la pestaña puede asignar la cama de la paciente: elíjala en la lista y haga clic en «Asignar».",
+        "HOJA POR TURNO: en «Nueva hoja de enfermería» elija el turno, capture los signos vitales y los medicamentos administrados (con «+» agrega otro), ingresos, egresos, dolor (EVA), Caprini y riesgo de caídas. Escriba sus observaciones y haga clic en «Registrar hoja». También puede usar «Dictar».",
+        "Si la paciente está en quirófano, use «+ Agregar registro trans-operatorio» (cuenta de materiales, medicamentos, muestras e incidentes). Si es de corta estancia, use «+ Agregar registro de corta estancia» (riesgo de caída, preparación, signos por fase y time-out).",
+        "GRÁFICA HORARIA: en «Signos vitales (gráfica horaria)» capture la toma con su fecha y hora y haga clic en «+ Registrar toma». Cada toma es un punto de la gráfica impresa.",
+        "NOTA DE ENFERMERÍA (PAE): capture la fecha y hora y llene las etapas: valoración, diagnóstico de enfermería, objetivo, intervenciones y evaluación. Valoración, diagnóstico e intervenciones son obligatorias: el botón «+ Agregar nota» se enciende cuando las tres tienen texto. La nota queda con su turno, su hora y su nombre.",
+        "SONDAS Y CATÉTER: elija el tipo, capture tipo, fecha de instalación, calibre y globo, y haga clic en «+ Instalar». Cuando se retire, regístrelo en el mismo renglón.",
+        "SOLUCIONES: capture la solución o el hemoderivado, la prescripción, la dosis y el horario, y haga clic en «+ Registrar solución».",
+        "Para imprimir la hoja completa, use «Imprimir hoja» (arriba a la derecha del registro clínico)."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Capturé mal un signo, una nota PAE o una solución.",
+          "solucion": "No se borra ni se edita: use la opción de anular el renglón y escriba el motivo. Queda tachado en la hoja impresa, con su nombre. Después capture el dato correcto."
+        },
+        {
+          "problema": "Busco el control de líquidos del registro clínico y no está.",
+          "solucion": "Se retiró a pedido de la clínica (27-oct-2026). Lo ya registrado se sigue viendo, con su balance, y sale en la hoja impresa. Los ingresos y egresos del turno se siguen anotando en la hoja por turno de arriba."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "Kárdex de medicamentos",
+      "ruta": "Procedimientos → expediente → pestaña «Kárdex»",
+      "descripcion": "El kárdex es la lista de medicamentos que se le están ministrando a la paciente, con su dosis, frecuencia, vía, horario y en qué turnos (matutino, vespertino, nocturno). Arriba trae el encabezado con dieta, fórmula y signos.",
+      "pasos": [
+        "Abra la pestaña «Kárdex». Arriba revise los datos de la paciente: cama, diagnóstico y alergias.",
+        "En «Encabezado e indicaciones» capture la dieta, la fórmula y los signos, y haga clic en «Guardar encabezado». Puede usar «Dictar kárdex».",
+        "En «Agregar medicamento» capture fecha, medicamento, dosis, frecuencia, vía y horario; marque los turnos en que se ministra y haga clic en «+ Agregar».",
+        "Si el médico suspende un medicamento, use «Suspender» en su renglón.",
+        "Si capturó un renglón por error (paciente, medicamento o dosis equivocados), use «Anular» y escriba el motivo. El renglón no se borra: queda tachado con su motivo, en pantalla y en el impreso. Después capture el renglón correcto.",
+        "Para imprimir: botón «Imprimir» del encabezado del expediente → «Kárdex de enfermería»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El medicamento no aparece en el impreso.",
+          "solucion": "Revise que haya quedado agregado (botón «+ Agregar») y que no esté suspendido."
+        },
+        {
+          "problema": "Quiero borrar un medicamento que capturé mal y no hay botón de borrar.",
+          "solucion": "Desde el 31-oct-2026 el kárdex no se borra (expediente clínico, NOM-004): use «Anular» y escriba el motivo. Queda tachado con su motivo y con su nombre en la bitácora. Una vez anulado ya no se puede suspender ni reactivar."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Indicaciones médicas: «Enterado» y «Aplicada»",
+      "ruta": "Procedimientos → expediente → pestaña «Kárdex» o «Enfermería» → «Hoja de indicaciones médicas»",
+      "descripcion": "El médico escribe sus indicaciones en el expediente; a enfermería le llegan en la «Hoja de indicaciones médicas», al final de las pestañas «Kárdex» y «Enfermería». Cada indicación lleva la fecha, la hora y el médico que la dio. Enfermería deja constancia en dos tiempos: que se enteró y que la aplicó. Así ya no hay duda de quién leyó qué ni a qué hora.",
+      "pasos": [
+        "Abra la pestaña «Kárdex» (o «Enfermería») y baje hasta «Hoja de indicaciones médicas».",
+        "Lea la indicación y haga clic en «Enterado». Queda su nombre y la hora.",
+        "Cuando la cumpla, haga clic en «Aplicada». Si hace falta, agregue una nota de cómo la aplicó.",
+        "Si el médico suspende una indicación, aparece en rojo como «Suspendida», con quién la suspendió y por qué. No la aplique.",
+        "Para tener la hoja en papel, use «Imprimir» en el encabezado del bloque."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Dice «Sin indicaciones registradas» y el médico dice que ya las dio.",
+          "solucion": "Las indicaciones las escribe el médico en la pestaña «Post QX». Si las dio de palabra, pídale que las capture: una orden verbal no queda en el expediente."
+        },
+        {
+          "problema": "Marqué «Aplicada» por error.",
+          "solucion": "Avise a la jefa de enfermería y anótelo en su hoja de enfermería con la hora. La constancia no se borra."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "Recuperación (UCPA) y escala de Aldrete",
+      "ruta": "Procedimientos → expediente → pestaña «Anestesia» → bloque «Recuperación post-anestésica (UCPA)»",
+      "descripcion": "La recuperación se registra en el mismo expediente, al final de la pestaña «Anestesia». Se llena por INTERVALOS, igual que el formato de papel de la clínica: entrada, cada 30 minutos hasta 5 horas (30 min, 1 h, 1 h 30… 5 h) y salida. La hoja impresa trae los recuadros de todos los cortes aunque estén vacíos. En cada intervalo se califica la escala de Aldrete, el dolor (EVA 0-10) y los signos. El sistema suma el Aldrete solo y lo compara con el mínimo de la clínica (8 por omisión). El Aldrete de SALIDA es el que después se imprime en la nota de egreso.",
+      "pasos": [
+        "Abra el procedimiento de la paciente y vaya a la pestaña «Anestesia» (use las flechas ‹ › de la fila de pestañas).",
+        "Baje hasta «Recuperación post-anestésica (UCPA)». Capture la hora de ingreso al área, el número de habitación, el acceso venoso (sitio y calibre), la sonda Foley y el drenaje si los hay.",
+        "Haga clic en «+ Intervalo» cada vez que le toque valorar. El sistema propone el siguiente corte del formato (entrada · cada 30 min hasta 5 h · salida).",
+        "Califique cada rubro del Aldrete, el dolor y los signos del intervalo. El total lo calcula el sistema.",
+        "Escriba la nota de enfermería y haga clic en «Firmar nota». El anestesiólogo hace lo mismo con la nota anestésica.",
+        "Haga clic en «Guardar recuperación» cuantas veces quiera mientras la paciente esté en el área.",
+        "Cuando el médico autorice la salida, capture quién autoriza (si lo deja vacío queda el usuario actual) y haga clic en «Autorizar egreso y finalizar». Desde ese momento el registro queda inmutable."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El Aldrete de salida quedó por debajo de 8 y el sistema dejó guardar.",
+          "solucion": "Es a propósito: el sistema avisa pero no bloquea, porque el médico puede indicar otra cosa en el expediente. Si la paciente sale con menos de 8, debe quedar escrita la indicación del médico."
+        },
+        {
+          "problema": "No veo la pestaña «Anestesia».",
+          "solucion": "Es un permiso del perfil. Pídale al administrador que se la encienda en Perfiles de acceso (capacidad «Anestesia»)."
+        },
+        {
+          "problema": "Ya autoricé el egreso y me faltó un dato.",
+          "solucion": "El registro finalizado no se edita (NOM-004). Anote la aclaración en una nota de enfermería nueva, con la hora real."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Cargar insumos y medicamentos",
+      "ruta": "Expediente → pestaña «Insumos Consumidos»",
+      "descripcion": "Cada cosa que se usa en la paciente se carga aquí. Tiene dos efectos al mismo tiempo: descuenta del almacén y suma a la cuenta de la paciente. Por eso importa cargarlo cuando se usa, no al final del turno de memoria. En las cirugías con cuenta desglosada, lo que usted carga aquí es exactamente lo que Admisión le cobra a la paciente: los medicamentos sin IVA y los insumos con 16 %.",
+      "pasos": [
+        "En el expediente, haga clic en la pestaña «Insumos Consumidos».",
+        "Busque el insumo por nombre. Si tiene código de barras, puede escanearlo.",
+        "Capture la cantidad realmente usada.",
+        "Si el producto se maneja por lotes, elija el lote del que tomó. Eso es lo que permite rastrear después.",
+        "Guarde."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El insumo que usé no aparece en la lista.",
+          "solucion": "No cargue «uno parecido»: el descuento y el cobro saldrían mal. Avise a almacén para que lo dé de alta en el catálogo."
+        },
+        {
+          "problema": "Cargué de más.",
+          "solucion": "Corrija el renglón en la misma pestaña. El movimiento queda registrado; eso es lo correcto, no lo que hay que evitar."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Bitácoras del área",
+      "ruta": "Menú → Bitácoras",
+      "descripcion": "Las bitácoras son el registro diario por área: quirófano, recuperación, CEYE, esterilización, RPBI, temperaturas, incidentes. Usted captura la bitácora del área que le toca. La jefa de enfermería revisa y complementa. Las llena quien esté a cargo en el momento, con su criterio; el sistema no exige un formato rígido porque lo que importa es que quede el hecho y quién lo anotó.",
+      "pasos": [
+        "En el menú, haga clic en «Bitácoras».",
+        "Arriba están las áreas. Haga clic en la suya para filtrar.",
+        "Para anotar, use el botón de captura y escriba el hecho: qué pasó, a qué hora, qué se hizo.",
+        "Puede adjuntar una foto o un documento si hace falta (por ejemplo, la tira de la autoclave).",
+        "Guarde. El asiento queda con su nombre y su hora: por eso no se presta la sesión.",
+        "La FIRMA final la ponen el médico y la jefa de enfermería. Es firma digital dentro del sistema; no hace falta imprimir para firmar a mano."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No encuentro mi área en la lista.",
+          "solucion": "Las áreas que trae el sistema están marcadas como PROVISIONALES: son una suposición razonable mientras enfermería y biomédica entregan la clasificación definitiva. Si falta la suya, pídala al administrador: se da de alta en «Áreas»."
+        },
+        {
+          "problema": "Me equivoqué en un asiento ya guardado.",
+          "solucion": "No lo borre. Anote otro asiento aclarando el error. Una bitácora que se puede borrar no sirve como constancia de nada, y es justo para eso que existe."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+
+/* Fuentes autohospedadas (sin CDN). Híbrido: UI en Figtree (limpia, moderna) +
+   titulares en Baloo 2 (redondeada, licencia OFL). */
+@import '@fontsource/figtree/400.css';
+@import '@fontsource/figtree/500.css';
+@import '@fontsource/figtree/600.css';
+@import '@fontsource/figtree/700.css';
+@import '@fontsource/figtree/800.css';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
+@import '@fontsource/geist-mono/600.css';
+@import '@fontsource/baloo-2/700.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.{vue,js}';
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Tokens de color de la interfaz.
+   Navy oscuro como shell + verde profundo (#2D9389) como primario interactivo
+   (contrasta con texto blanco) + aqua (#81D8D0) como acento claro / firma.
+   Light mode primero. Se mapean a las variables que espera shadcn-vue.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+    /* Paleta del rediseño (prototipo aprobado) — lienzo claro azulado */
+    --bg: #f4f7fa;            /* lienzo */
+    --surface: #ffffff;
+    --surface-2: #eef2f6;     /* superficie clara secundaria */
+    --border-token: #e7ecf2;  /* borde neutro suave */
+    --text: #1b3556;          /* navy texto */
+    --text-muted: #41597a;    /* navy medio (labels) */
+    --text-subtle: #9dacbe;   /* subtle (placeholders/iconos) */
+    /* Shell oscuro = navy (login brand panel / headers de drawer) */
+    --nav: #142a4a;           /* navy del degradado */
+    --nav-2: #1e3f6b;         /* navy claro */
+    /* Primario interactivo = verde profundo (prototipo) */
+    --primary-token: #138473; /* verde primario */
+    --primary-hover: #0f6f61; /* verde +oscuro */
+
+    /* Semánticos sobrios (§3) */
+    --success: #059669;       /* emerald-600 */
+    --warning: #d97706;       /* amber-600   */
+    --danger: #e11d48;        /* rose-600    */
+    --info: #0284c7;          /* sky-600     */
+
+    /* Variables que espera shadcn-vue (Reka UI) */
+    --background: var(--bg);
+    --foreground: var(--text);
+    --card: var(--surface);
+    --card-foreground: var(--text);
+    --popover: var(--surface);
+    --popover-foreground: var(--text);
+    --primary: var(--primary-token);
+    --primary-foreground: #ffffff;
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--text);
+    --muted: var(--surface-2);
+    --muted-foreground: var(--text-muted);
+    --accent: var(--surface-2);
+    --accent-foreground: var(--text);
+    --destructive: var(--danger);
+    --destructive-foreground: #ffffff;
+    --border: var(--border-token);
+    --input: var(--border-token);
+    --ring: var(--primary-token);   /* foco visible teal (§6.2) */
+
+    --radius: 0.625rem;             /* 10px base — formas más suaves/redondas (carácter de marca) */
+}
+
+/* Mapeo de tokens → utilidades de Tailwind v4 (bg-background, text-foreground, …) */
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-nav: var(--nav);
+    --color-nav-2: var(--nav-2);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-danger: var(--danger);
+    --color-info: var(--info);
+
+    --radius-sm: 8px;
+    --radius-md: 9px;
+    --radius-lg: 14px;
+
+    /* UI: Figtree. Titulares: Baloo 2 (utilidad `font-display`). */
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Baloo 2', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+        'Courier New', monospace;
+
+    /* ── Rampa `teal-*` re-mapeada a la gama del producto ─────────────────────────
+       Todo `teal-*` hardcodeado en la app (badges, acentos, links) hereda la marca
+       sin tocar cada archivo: aqua #81D8D0 en los tonos claros, verde profundo
+       #2D9389 en los medios, teal oscuro #3C6466 al fondo. */
+    --color-teal-50:  #e7f4f1;   /* menta — fondo de ítem activo / pills */
+    --color-teal-100: #d2ebe6;
+    --color-teal-200: #a9ddd5;
+    --color-teal-300: #7fccc4;   /* aqua — color firma de la marca */
+    --color-teal-400: #46b3a7;
+    --color-teal-500: #1f998a;
+    --color-teal-600: #138473;   /* verde primario */
+    --color-teal-700: #0f6f61;   /* hover */
+    --color-teal-800: #115c51;
+    --color-teal-900: #134b43;
+
+    /* Aqua disponible como utilidad directa (bg-aqua / text-aqua) */
+    --color-aqua: #7fccc4;
+}
+
+/* Base del shell shadcn — acotado a .app-shell para NO interferir con páginas Vuetify */
+.app-shell {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: 'cv11', 'ss01';
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Botón «elegir archivo» con forma de botón en toda la app (simulacro del 13-nov-2026).
+   El preflight de Tailwind le quita borde y fondo a ::file-selector-button, así que Firefox
+   lo pintaba como texto suelto («Browse… No file selected») y el personal creyó que no
+   funcionaba. Va en la capa base: los inputs con clases `file:` propias (Expediente,
+   Emisores) las conservan, porque las utilidades le ganan a la base. */
+@layer base {
+    input[type='file'] {
+        max-width: 100%;
+        color: var(--muted-foreground);
+    }
+    input[type='file']::file-selector-button {
+        margin-right: 0.5rem;
+        padding: 0.375rem 0.75rem;
+        border: 1px solid var(--color-teal-600);
+        border-radius: 0.375rem;
+        background-color: var(--color-teal-50);
+        color: var(--color-teal-800);
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 150ms ease-out;
+    }
+    input[type='file']:hover::file-selector-button {
+        background-color: var(--color-teal-100);
+    }
+    input[type='file']:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Animación de entrada (sutil, con propósito — DESIGN-SYSTEM §5).
+   Todo desactivado bajo prefers-reduced-motion.
+   ────────────────────────────────────────────────────────────────────────── */
+@keyframes cr-rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.cr-rise {
+    animation: cr-rise 200ms ease-out both;
+}
+
+/* Stagger leve: el índice lo pone el componente con --i */
+.cr-stagger {
+    animation: cr-rise 200ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* Overlays / diálogos / drawer (DESIGN-SYSTEM §5: 200ms para overlays) */
+@keyframes cr-overlay-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes cr-modal-in {
+    from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes cr-drawer-in {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+.cr-dialog-overlay { animation: cr-overlay-in 200ms ease-out; }
+.cr-dialog-modal   { animation: cr-modal-in 200ms ease-out; }
+.cr-dialog-drawer  { animation: cr-drawer-in 200ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cr-rise,
+    .cr-stagger,
+    .cr-dialog-overlay,
+    .cr-dialog-modal,
+    .cr-dialog-drawer {
+        animation: none;
+    }
+    .app-shell * {
+        transition-duration: 0.01ms !important;
+    }
+}

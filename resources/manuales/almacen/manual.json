@@ -1,0 +1,187 @@
+{
+  "slug": "almacen",
+  "titulo": "Manual de Almacén",
+  "subtitulo": "Existencias, lotes, órdenes de compra y facturas de proveedor",
+  "audiencia": "perfil",
+  "perfiles": [
+    "almacen"
+  ],
+  "version": "2026-10-19",
+  "resumen": "Almacén sostiene dos cosas que se notan cuando fallan: que haya insumo el día de la cirugía y que el consumo quede cargado. Este cuadernillo cubre entradas, lotes y caducidades, traspasos, órdenes de compra y facturas de proveedor.",
+  "flujo": {
+    "recibe_de": "De la programación de cirugías (qué se va a necesitar) y del proveedor (lo que llega).",
+    "entrega_a": "A la enfermera quirúrgica, que consume del stock; y a administración, con las facturas de proveedor para programar el pago."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Ver la existencia y el stock crítico",
+      "ruta": "Menú → Inventarios → pestaña «Stock por Unidad»",
+      "descripcion": "La primera pantalla del día. Los tres recuadros de arriba dicen cuántos materiales hay en el catálogo, cuántos están por debajo de su mínimo y cuántos movimientos recientes hubo. La tabla muestra la existencia por unidad.",
+      "pasos": [
+        "En el menú, haga clic en «Inventarios». Abre en «Stock por Unidad».",
+        "Mire el recuadro «STOCK CRÍTICO (BAJO MÍNIMO)»: si trae un número, esos productos necesitan reposición.",
+        "Use la caja de búsqueda para encontrar un material concreto.",
+        "La columna «Estado general» resume si el producto está estable o necesita atención."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo la pantalla que dice el manual.",
+          "solucion": "El menú cambia según el puesto. Si de verdad la necesita para su trabajo, pídasela al administrador en Perfiles de acceso; no hay forma de entrar por la dirección."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Entrada de mercancía con lote y caducidad",
+      "ruta": "Menú → Inventarios → botón «+ Entrada Stock»",
+      "descripcion": "Cuando llega mercancía se registra la entrada. Aquí es donde se captura el LOTE y la CADUCIDAD, y no es burocracia: es lo que permite saber qué lote se le puso a qué paciente si el fabricante saca una alerta, y lo que alimenta el aviso de «por caducar».",
+      "pasos": [
+        "En Inventarios, haga clic en el botón «+ Entrada Stock», arriba a la derecha.",
+        "Elija el material y la unidad a la que entra.",
+        "Capture la cantidad que llegó.",
+        "Capture el LOTE tal como viene impreso en la caja, sin abreviarlo.",
+        "Capture la CADUCIDAD. Si el producto no caduca, déjela vacía; no invente una fecha.",
+        "Guarde. La existencia sube y queda el asiento en la bitácora de movimientos."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Capturé mal la cantidad.",
+          "solucion": "No borre el movimiento: registre el ajuste. El histórico tiene que enseñar qué pasó, incluido el error; así es como cuadra un inventario."
+        },
+        {
+          "problema": "Llegaron dos lotes distintos del mismo producto.",
+          "solucion": "Son dos entradas, una por lote. Nunca los junte en una sola: se pierde la trazabilidad, que es justo lo que se pide en una revisión."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Productos por caducar",
+      "ruta": "Menú → Inventarios → pestaña «Por caducar»",
+      "descripcion": "La lista de lo que vence pronto, para sacarlo o rotarlo antes de que sea pérdida. Revísela una vez por semana, el mismo día siempre.",
+      "pasos": [
+        "En Inventarios, haga clic en la pestaña «Por caducar».",
+        "Ordene por fecha y saque primero lo más próximo (primeras entradas, primeras salidas).",
+        "Lo que ya caducó se da de baja con su motivo: no se deja en existencia."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo la pantalla que dice el manual.",
+          "solucion": "El menú cambia según el puesto. Si de verdad la necesita para su trabajo, pídasela al administrador en Perfiles de acceso; no hay forma de entrar por la dirección."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "Almacenes y lotes",
+      "ruta": "Menú → Inventarios → pestaña «Almacenes / Lotes»",
+      "descripcion": "El inventario inicial de la clínica se cargó con su lote y su caducidad. Esta pestaña muestra cada lote por almacén. Así, cuando enfermería carga un insumo, elige el lote y se puede rastrear a qué paciente se le usó.",
+      "pasos": [
+        "En Inventarios abra «Almacenes / Lotes».",
+        "Busque el producto y revise sus lotes, existencias y caducidades.",
+        "Use primero lo que caduca primero."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No veo los lotes.",
+          "solucion": "El control por lotes se enciende en Configuración («Inventario avanzado»). Pídalo al administrador."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Traspasos entre almacenes",
+      "ruta": "Menú → Inventarios → botón «Traspaso»",
+      "descripcion": "Cuando se surte el quirófano o la farmacia desde el almacén general, se registra como traspaso: sale de un almacén y entra al otro, sin perder el lote.",
+      "pasos": [
+        "En Inventarios haga clic en «Traspaso».",
+        "Elija el almacén de origen y el de destino.",
+        "Agregue los productos con su lote y cantidad.",
+        "Guarde."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No me deja traspasar más de lo que hay.",
+          "solucion": "Es correcto: no se puede sacar de un almacén lo que no tiene. Revise primero la existencia."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "La bitácora de movimientos",
+      "ruta": "Menú → Inventarios → pestaña «Bitácora de Movimientos»",
+      "descripcion": "Cada entrada, salida, consumo y traspaso queda en la bitácora con quién lo hizo y cuándo. Es lo primero que se revisa cuando una existencia no cuadra.",
+      "pasos": [
+        "Abra la pestaña «Bitácora de Movimientos».",
+        "Filtre por producto o por fecha.",
+        "Revise los consumos cargados desde los procedimientos."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Una existencia no cuadra con lo físico.",
+          "solucion": "Busque en la bitácora el último movimiento del producto. No ajuste a mano sin dejar el motivo."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Órdenes de compra",
+      "ruta": "Menú → Inventarios → pestaña «Órdenes de compra»",
+      "descripcion": "La orden de compra se puede generar sola a partir de los productos bajo mínimo, o a mano. El flujo es: se genera → se manda a autorizar → autorizada, se envía al proveedor desde almacen@clinica-demo.test → llega la mercancía y se recibe → llega la factura y se carga.",
+      "pasos": [
+        "En Inventarios, haga clic en la pestaña «Órdenes de compra».",
+        "Para que el sistema proponga lo que hace falta, use el botón «Generar por mínimo». El número entre paréntesis dice cuántos productos están bajo mínimo.",
+        "Para una orden manual, use el botón verde «+ Nueva orden».",
+        "Elija proveedor y capture los renglones con cantidad y precio.",
+        "Mande la orden a autorizar. Sin autorización no se envía al proveedor.",
+        "Cuando llegue la mercancía, marque la orden como recibida y registre la entrada de stock con su lote."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La orden dice «Sin cotización cargada».",
+          "solucion": "Suba la cotización antes de mandarla a autorizar: es lo que sostiene el precio frente a quien autoriza."
+        },
+        {
+          "problema": "«Generar por mínimo» no propone nada.",
+          "solucion": "Significa que ningún producto está bajo su cantidad mínima. Si usted sabe que sí falta algo, revise que ese material tenga capturada su «Cantidad mínima» en el catálogo."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Proveedores y facturas de proveedor",
+      "ruta": "Menú → Proveedores",
+      "descripcion": "La clínica tiene sus 22 proveedores cargados, cada uno con los productos que surte y el proveedor preferido de cada producto. La factura del proveedor se registra contra su ficha.",
+      "pasos": [
+        "En Inventarios, haga clic en la pestaña «Facturas de proveedor».",
+        "Localice la orden y use «Cargar factura».",
+        "Suba el PDF y el XML, y capture el importe y la fecha.",
+        "Deje el estatus en «Pendiente». Lo cambia administración cuando paga."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La factura no corresponde exactamente a la orden.",
+          "solucion": "No la fuerce. Cárguela y anote la diferencia: quien paga necesita ver la discrepancia, no una factura acomodada."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "Libro de controlados (COFEPRIS)",
+      "ruta": "Menú → Libro de controlados",
+      "descripcion": "Cada entrada y cada salida de medicamento controlado deja su asiento en el libro, incluida cada receta controlada que el médico finaliza.",
+      "pasos": [
+        "En el menú haga clic en «Libro de controlados».",
+        "Revise los asientos por medicamento.",
+        "Imprímalo para la revisión de COFEPRIS."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Falta un asiento.",
+          "solucion": "Revise que la receta se haya finalizado con el producto del catálogo elegido: así se crea el asiento."
+        }
+      ]
+    }
+  ]
+}

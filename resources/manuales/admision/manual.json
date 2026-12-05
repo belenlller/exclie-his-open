@@ -1,0 +1,294 @@
+{
+  "slug": "admision",
+  "titulo": "Manual de Admisión",
+  "subtitulo": "Recibir a la paciente, agendar y cobrar",
+  "audiencia": "perfil",
+  "perfiles": [
+    "admision"
+  ],
+  "version": "2026-10-28",
+  "resumen": "Admisión es la puerta del sistema: casi todo lo que después hacen el médico, la enfermera y el almacén depende de que aquí se haya capturado bien. Este cuadernillo cubre dar de alta a la paciente, cotizarle la cirugía, programarla, cobrarle (con el IVA por concepto y la cuenta desglosada), facturar y hacer el corte de caja.",
+  "flujo": {
+    "recibe_de": "De la paciente que llega al mostrador y del médico que indicó la cirugía o la consulta.",
+    "entrega_a": "A la enfermera quirúrgica y al médico, a través de la Lista de Trabajo. Esto es lo más importante de entender del puesto: si Admisión no agendó ni guardó los datos, el médico entra a Procedimientos y no encuentra nada que hacer. El sistema no adivina."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Dar de alta a una paciente",
+      "ruta": "Menú → Pacientes",
+      "descripcion": "Antes de agendar hay que tener a la paciente en el sistema. Búsquela SIEMPRE antes de crearla: pacientes duplicados parten el expediente en dos y después no hay forma limpia de unirlos.",
+      "pasos": [
+        "En el menú de la izquierda, haga clic en «Pacientes».",
+        "Escriba el apellido en la caja de búsqueda. Busque por apellido y sin acentos: encuentra más.",
+        "Si aparece, ábrala y siga con el capítulo siguiente.",
+        "Si de verdad no existe, haga clic en el botón verde de arriba a la derecha para darla de alta.",
+        "Capture nombre completo separado (nombre, apellido paterno, apellido materno), sexo, fecha de nacimiento, tipo de sangre si lo sabe, y teléfono. Si el médico sólo le dio el nombre y la edad, escriba la edad en «…o edad» y deje vacía la fecha; el teléfono también puede quedar vacío. El sexo viene en «Masculino» por omisión: cámbielo siempre que corresponda. También puede usar «Escanear identificación (IA)»: toma una foto del INE y llena los datos; revíselos antes de seguir.",
+        "La fecha de nacimiento no es un dato de adorno: con ella la paciente confirma quién es al abrir su resultado en el portal. Si sólo capturó la edad, el sistema guarda una fecha aproximada: la lista muestra «≈» antes de la edad y la etiqueta «Datos incompletos», y con esa fecha el portal NO abre. Cuando la paciente llegue, abra su expediente, borre la edad, capture la fecha real y el teléfono, y guarde.",
+        "Haga clic en «Siguiente», capture los antecedentes clínicos que tenga y guarde.",
+        "Si va a darle seguimiento cercano, en su expediente haga clic en «Fijar en seguimientos». Desde ese momento aparece en el pin verde de la barra superior, en cualquier pantalla: un clic y vuelve a su expediente. Ahí mismo puede marcar el nivel (Nuevo, Estable, Observación, Crítico) o «Quitar de seguimientos»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Creé la paciente dos veces.",
+          "solucion": "Avise al administrador de inmediato, antes de que se le cargue historia a las dos. Mientras más tarde, más caro es separarlo."
+        },
+        {
+          "problema": "No la encuentro y estoy segura de que existe.",
+          "solucion": "Pruebe con el apellido materno, o con media palabra. El buscador tolera nombres en cualquier orden, pero no adivina errores de dedo del alta original."
+        },
+        {
+          "problema": "No veo a mi paciente en el pin verde.",
+          "solucion": "El pin es de cada usuario: solo muestra las pacientes que USTED fijó, no las de sus compañeras. Ábrala desde Pacientes y haga clic en «Fijar en seguimientos»."
+        },
+        {
+          "problema": "En la lista aparece la etiqueta amarilla «Datos incompletos».",
+          "solucion": "Al expediente le falta el teléfono o la fecha de nacimiento real (sólo se sabe la edad). Pase el cursor sobre la etiqueta para ver qué falta y complételo cuando llegue la paciente."
+        }
+      ]
+    },
+    {
+      "id": "cap-08",
+      "titulo": "El expediente de la paciente",
+      "ruta": "Menú → Pacientes → ícono de carpeta del renglón",
+      "descripcion": "El expediente reúne todo lo de la paciente: resumen clínico, todos sus procedimientos y todas sus compras. Es la primera parada cuando la paciente llama para preguntar algo.",
+      "pasos": [
+        "En «Pacientes» busque a la paciente y haga clic en el ícono de carpeta de su renglón.",
+        "«Resumen clínico» muestra datos generales, alergias, tipo de sangre y antecedentes.",
+        "«Procedimientos» lista cada cirugía o consulta con su estado.",
+        "«Compras» muestra lo que ha pagado y lo que debe."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Faltan procedimientos de la paciente.",
+          "solucion": "Revise el selector de unidad de la barra de arriba: si está en otra unidad, solo ve lo de esa unidad."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Registrar un procedimiento en la Lista de Trabajo",
+      "ruta": "Menú → Lista de Trabajo",
+      "descripcion": "La Lista de Trabajo es el tablero del día: cada renglón es un procedimiento con su paciente, su convenio, su importe y su estado. Es de donde el médico y la enfermera toman el trabajo. Las cirugías programadas en AgendaQX ya aparecen aquí solas; este alta es para consultas y procedimientos que no pasan por quirófano.",
+      "pasos": [
+        "En el menú, haga clic en «Lista de Trabajo».",
+        "Haga clic en el botón verde de arriba a la derecha «+ Nuevo Registro».",
+        "Elija la paciente. Si no existe, dese de alta primero (capítulo anterior).",
+        "Elija el servicio del catálogo. Si no aparece el que necesita, NO escriba uno parecido: pídale al administrador que lo dé de alta, porque el precio y el reporte saldrían mal.",
+        "Elija el convenio. De eso depende el precio que se va a cobrar.",
+        "Guarde. El renglón aparece con estado «Agendado» y pago «Sin pago».",
+        "Si no ve lo que capturó, amplíe la fecha «Desde» arriba: la lista abre filtrada sólo en hoy."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Guardé y el renglón no aparece.",
+          "solucion": "Casi siempre son los filtros: la fecha «Desde» está en hoy, o el selector de unidad de la barra de arriba está en otra unidad."
+        },
+        {
+          "problema": "La cirugía debía ir a quirófano y no aparece en AgendaQX.",
+          "solucion": "Al servicio le falta la marca «Es QX» en el catálogo. Avise al administrador; no se arregla desde aquí."
+        }
+      ]
+    },
+    {
+      "id": "cap-09",
+      "titulo": "Cotizar una cirugía",
+      "ruta": "Menú → Cotizaciones → botón verde «+ Nueva cotización»",
+      "descripcion": "La cotización se arma sola con lo que la clínica definió para cada cirugía: los insumos de su receta, los MEDICAMENTOS (que van sin IVA) y los cargos hospitalarios (sala, equipo, monitoreo, recuperación…). Esos tres renglones NO se editan: si un precio está mal, se corrige en el catálogo, no en la cotización. Lo que sí se captura son los honorarios del cirujano y del anestesiólogo. Desde octubre el IVA ya no es «16 % a todo»: cada concepto lleva su propia tasa. Los MEDICAMENTOS se cobran con IVA 0 %; los insumos, el material, los cargos hospitalarios y los servicios llevan 16 %. El sistema lo calcula solo, renglón por renglón, y en el resumen enseña una línea por cada tasa («IVA 0 % sobre…», «IVA 16 % sobre…»). Los precios del catálogo son SIN IVA. Usted nunca teclea el IVA ni el total: el servidor los recalcula siempre.",
+      "pasos": [
+        "En el menú haga clic en «Cotizaciones» y luego en el botón verde «+ Nueva cotización».",
+        "Busque a la paciente en «Cliente / paciente» (o use «Registrar nuevo»). La cotización queda ligada a su expediente.",
+        "Elija el procedimiento. Debajo aparece cuántos insumos trae la receta y el precio de lista.",
+        "Revise los tres conceptos automáticos: «Insumos y material», «Medicamentos (sin IVA)» y «Cargos hospitalarios».",
+        "Capture los honorarios médicos y de anestesiología. Déjelos en cero si no aplican: se imprime igual.",
+        "Revise abajo el subtotal, el IVA de cada tasa y el total. Ajuste la vigencia si hace falta y escriba notas para la paciente.",
+        "Haga clic en «Guardar cotización». Desde la lista puede imprimirla, cambiar su estatus (Borrador, Enviada…) o ligarla a la agenda."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un precio de la cotización está mal.",
+          "solucion": "No se corrige aquí: los insumos, medicamentos y cargos salen del catálogo. Avise al administrador para que lo corrija en Catálogos; la siguiente cotización ya sale bien."
+        },
+        {
+          "problema": "El recuadro «Comisión» no aparece.",
+          "solucion": "Es normal: solo lo ve el administrador y no sale en la cotización impresa."
+        }
+      ]
+    },
+    {
+      "id": "cap-10",
+      "titulo": "Programar la cirugía en AgendaQX",
+      "ruta": "Menú → AgendaQX → botón verde «+ Programar Cirugía»",
+      "descripcion": "Al programar en AgendaQX, la cirugía aparece también en la Lista de Trabajo de ese día: no hay que capturarla dos veces.",
+      "pasos": [
+        "En el menú haga clic en «AgendaQX» y luego en «+ Programar Cirugía».",
+        "Busque a la paciente (o «Registrar nuevo»).",
+        "Elija el servicio quirúrgico, la unidad, el quirófano y la dependencia (convenio).",
+        "Elija el equipo quirúrgico: cirujano principal, ayudante, anestesiólogo, instrumentista y circulante.",
+        "Elija la prioridad, el ASA si ya lo sabe, la hora de inicio y la duración estimada.",
+        "Haga clic en «Programar». La cirugía queda «Por confirmar» en la agenda."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El servicio no aparece en la lista.",
+          "solucion": "Solo aparecen los servicios marcados «Es QX» en Catálogos. Avise al administrador."
+        },
+        {
+          "problema": "El quirófano ya está ocupado a esa hora.",
+          "solucion": "Cambie la hora o el quirófano; revise la vista «Recurso» para ver los huecos."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Consultar los convenios",
+      "ruta": "Menú → Convenios",
+      "descripcion": "La lista de con quién tiene convenio la clínica y de qué tipo. Sirve para saber, antes de cobrar, con qué convenio va la paciente: de eso depende el precio. Es una pantalla de CONSULTA: usted la mira, no la edita. Dar de alta o corregir un convenio lo hace el administrador en Catálogos, y es a propósito — el catálogo lleva también los precios de todos los servicios.",
+      "pasos": [
+        "En el menú de la izquierda, en el grupo «GESTIÓN», haga clic en «Convenios».",
+        "Use la caja de búsqueda para encontrar uno por nombre.",
+        "La columna «Estado» dice si el convenio está vigente. Uno fuera de vigencia no debería usarse para cobrar.",
+        "Si el convenio que necesita no aparece, pídaselo al administrador: no se puede agregar desde aquí."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Necesito corregir el nombre o los datos de un convenio.",
+          "solucion": "No se hace desde aquí. Pídaselo al administrador, que lo corrige en Catálogos. Esta pantalla es de consulta para que nadie modifique por error los precios, que viven en la misma sección."
+        },
+        {
+          "problema": "El convenio aparece «Fuera de vigencia».",
+          "solucion": "Quiere decir que se venció el acuerdo. No cobre con ese convenio sin confirmarlo: avise al administrador para que lo revise o lo renueve."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Cobrar (punto de venta)",
+      "ruta": "Menú → Lista de Trabajo → botón verde «Cobrar» del renglón",
+      "descripcion": "El cobro se hace desde el renglón de la Lista de Trabajo. La ventana muestra el servicio, el consumo de cafetería, la Tarjeta Cliente Frecuente, el descuento y las formas de pago. Desde octubre el IVA ya no es «16 % a todo»: cada concepto lleva su propia tasa. Los MEDICAMENTOS se cobran con IVA 0 %; los insumos, el material, los cargos hospitalarios y los servicios llevan 16 %. El sistema lo calcula solo, renglón por renglón, y en el resumen enseña una línea por cada tasa («IVA 0 % sobre…», «IVA 16 % sobre…»). Los precios del catálogo son SIN IVA. Usted nunca teclea el IVA ni el total: el servidor los recalcula siempre.",
+      "pasos": [
+        "En la Lista de Trabajo, localice el renglón y haga clic en el botón verde «Cobrar» del extremo derecho.",
+        "Revise arriba que sean la paciente y el convenio correctos.",
+        "TARJETA CLIENTE FRECUENTE: el recuadro amarillo muestra el saldo de puntos. 1 punto = $1. Si la paciente quiere usarlos, escriba cuántos en «Puntos a usar» y haga clic en «Aplicar», o use «Usar todos».",
+        "Si va a usar los puntos de OTRA persona (por ejemplo, la mamá), escanee o teclee el expediente de esa persona en «Monedero de otra persona» y haga clic en «Buscar».",
+        "Si hay descuento, elija el tipo (pesos o porcentaje) y la cantidad.",
+        "En «Forma(s) de pago» elija cómo paga. Si paga con dos formas (parte efectivo, parte tarjeta), use «+ Agregar forma».",
+        "Revise el resumen de abajo: subtotal, descuento, base gravable, una línea de IVA por cada tasa y el total. Compruebe que el total coincide con lo que va a cobrar.",
+        "Haga clic en el botón verde «Confirmar y cobrar»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El sistema no deja usar todos los puntos que pidió la paciente.",
+          "solucion": "Hay un tope por operación (500 puntos) y lo aplica el servidor, no la pantalla. Cobre lo que sí alcanza; el resto del saldo se conserva para la próxima."
+        },
+        {
+          "problema": "El total no cuadra con lo que esperaba.",
+          "solucion": "Revise en este orden: el convenio (cada uno tiene su precio), el descuento capturado y que no haya quedado una forma de pago con el importe viejo."
+        },
+        {
+          "problema": "Cobré de más o con la forma de pago equivocada.",
+          "solucion": "No lo corrija creando otro cobro. Avise al administrador: la corrección tiene que quedar registrada para que el corte de caja cuadre."
+        }
+      ]
+    },
+    {
+      "id": "cap-11",
+      "titulo": "Cobrar una cirugía con cuenta desglosada",
+      "ruta": "Menú → Lista de Trabajo → «$ Cobrar» → «Cargar cargos de la cirugía»",
+      "descripcion": "Algunas cirugías no se cobran como paquete sino con CUENTA DESGLOSADA: se cobra lo que realmente se usó. Los insumos y medicamentos llegan solos del consumo que enfermería registró en el procedimiento; los cargos hospitalarios (sala, equipo, monitoreo, recuperación, hospitalización…) se cargan de la plantilla de la cirugía con un botón. Los honorarios del médico se cobran aparte. Cada renglón enseña su tasa de IVA.",
+      "pasos": [
+        "En la Lista de Trabajo haga clic en «$ Cobrar» del renglón. Arriba verá el servicio con la leyenda «cuenta desglosada».",
+        "En «CUENTA DESGLOSADA» haga clic en «Cargar cargos de la cirugía». Se agregan los cargos de la plantilla, cada uno con su IVA.",
+        "Si se usó algo más (por ejemplo, una noche de hospitalización extra), elíjalo en «Agregar cargo hospitalario», capture la cantidad y haga clic en «+ Agregar». Con la ✕ quita un cargo que no aplica.",
+        "Baje y revise el resumen: subtotal, base, IVA por tasa y total.",
+        "Elija la forma de pago y haga clic en «Confirmar y cobrar»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No aparecen los insumos ni los medicamentos.",
+          "solucion": "Llegan del consumo que enfermería registra en la pestaña «Insumos Consumidos» del procedimiento. Si todavía no lo cargan, pídales que lo hagan antes de cobrar."
+        },
+        {
+          "problema": "En la Lista de Trabajo el «Total s/IVA» dice $0.00.",
+          "solucion": "En la cuenta desglosada el servicio en sí vale $0 (los honorarios se cobran aparte); el importe real es la suma de los cargos. Ábrala con «$ Cobrar» para verlo."
+        },
+        {
+          "problema": "Un cargo sale en $0.00.",
+          "solucion": "Ese cargo no tiene precio en el catálogo. Quítelo con la ✕ o avise al administrador para que capture el precio."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Facturar y reenviar la factura",
+      "ruta": "Menú → Facturación",
+      "descripcion": "Desde aquí se ven las facturas emitidas, se descargan en PDF y XML y se reenvían por correo a la paciente. La salida es facturacion@clinica-demo.test. NOTA IMPORTANTE: mientras el CSD (el certificado de sello digital del SAT) no esté cargado, la pantalla funciona pero NO timbra. Es un trámite pendiente, no una falla del sistema. Los medicamentos se facturan con tasa 0 % y el resto con 16 %, igual que en el cobro.",
+      "pasos": [
+        "En el menú, haga clic en «Facturación».",
+        "Busque la factura por paciente o por fecha.",
+        "Los botones del renglón permiten descargar el PDF y el XML.",
+        "Para reenviarla, use la opción de envío por correo y confirme el destinatario.",
+        "Si la paciente quiere factura con sus datos fiscales, pídale su Constancia de Situación Fiscal y cárguela en su expediente: así los datos se toman de ahí y no se teclean mal."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No timbra.",
+          "solucion": "Revise si ya se cargó el CSD. Mientras no esté, ninguna factura se timbra; no es algo que se arregle reintentando."
+        },
+        {
+          "problema": "La paciente dice que no le llegó la factura.",
+          "solucion": "Revise el correo capturado en su expediente (un dedazo es lo más común) y reenvíela. Revise también que no haya caído en su correo no deseado."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Corte de caja",
+      "ruta": "Menú → Corte de Caja",
+      "descripcion": "Al cerrar el turno, el corte muestra lo cobrado, separado por forma de pago. Es lo que se compara contra el efectivo del cajón. Un canje de puntos NO es dinero cobrado: por eso aparece aparte y no infla la caja.",
+      "pasos": [
+        "En el menú, haga clic en «Corte de Caja».",
+        "Revise el periodo: normalmente su turno de hoy.",
+        "Compare el renglón de efectivo contra lo que hay físicamente en el cajón.",
+        "Imprima o guarde el corte antes de cerrar."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El efectivo no cuadra.",
+          "solucion": "Revise si algún cobro se registró con forma de pago equivocada. No ajuste el corte a mano: corrija el cobro y vuelva a sacarlo, para que quede la huella."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "Entregar el resultado a la paciente",
+      "ruta": "Menú → Lista de Trabajo → renglón del procedimiento",
+      "descripcion": "Cuando el médico firma el diagnóstico, la paciente puede recibirlo de dos maneras: impreso y sellado aquí en recepción, o en línea desde el portal de resultados. Las dos son válidas y muchas pacientes van a querer las dos. Lo importante de entender: el portal NO se abre con el número de expediente y la fecha de nacimiento. Se abre con un enlace personal que caduca, y la fecha de nacimiento se pide después, como segunda comprobación.",
+      "pasos": [
+        "IMPRESO: abra el procedimiento y use el botón «Imprimir» de arriba a la derecha. El documento sale con el membrete, el folio y la firma del médico.",
+        "EN LÍNEA: en la Lista de Trabajo, el renglón del procedimiento ofrece generar el enlace de resultados. Ese enlace es personal y caduca a las 72 horas.",
+        "Puede enviárselo por correo desde el sistema, o dictárselo. También va en el código QR del documento impreso.",
+        "Si la paciente perdió el enlace, no hay que generarle otro a mano: en his.example.com/resultados ella escribe su correo y el sistema le manda uno nuevo.",
+        "La Tarjeta Cliente Frecuente lleva impreso el código QR del portal: con eso llega sola."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "La paciente dice que el enlace ya no funciona.",
+          "solucion": "Es normal: caduca a propósito, para que un enlace perdido no quede abierto para siempre. Dígale que entre a his.example.com/resultados y escriba su correo; le llega uno nuevo."
+        },
+        {
+          "problema": "La paciente entra al enlace y le pide su fecha de nacimiento.",
+          "solucion": "Es correcto y es a propósito: el enlace por sí solo no muestra nada. Si se equivoca cinco veces se cancela y tiene que pedir otro enlace."
+        },
+        {
+          "problema": "La paciente abre el enlace y le dice que su expediente no tiene su fecha de nacimiento completa.",
+          "solucion": "En su expediente sólo está la edad (o nada), y con eso el portal no puede confirmar que es ella. Abra su expediente en Pacientes, borre la edad, capture la fecha real y guarde. El mismo enlace le abre en cuanto lo vuelva a abrir."
+        },
+        {
+          "problema": "No le llega el correo con el enlace.",
+          "solucion": "Revise el correo capturado en su expediente, que es el error más común, y pídale que mire su bandeja de spam. El sistema responde lo mismo aunque el correo no exista, así que la respuesta en pantalla no le va a decir si estaba mal."
+        }
+      ]
+    }
+  ]
+}

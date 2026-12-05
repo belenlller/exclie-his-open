@@ -1,0 +1,87 @@
+{
+  "slug": "primeros-pasos",
+  "titulo": "Primeros pasos: entrar y entender la pantalla",
+  "subtitulo": "Para todo el personal, sin importar el puesto",
+  "audiencia": "todos",
+  "version": "2026-11-04",
+  "resumen": "Esta hojita es la primera que hay que leer, sea usted del almacén, de recepción, enfermera o médico. No enseña a hacer ningún trámite: enseña a moverse. Cómo entrar, qué es cada zona de la pantalla, qué es una ventana emergente y cómo se cierra, y qué hacer cuando algo no aparece. Casi todos los problemas que la gente reporta el primer mes son de esta hojita, no del sistema.",
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "Cómo entrar al sistema",
+      "ruta": "Abrir el navegador → his.example.com",
+      "descripcion": "El sistema no se instala: vive en internet y se abre con el navegador, igual que el correo. Puede entrar desde la computadora del mostrador, desde una tablet o desde su teléfono. Lo que vea será lo mismo; sólo cambia el tamaño.",
+      "pasos": [
+        "Abra el navegador (Chrome, Edge o Safari) y escriba en la barra de arriba: his.example.com",
+        "Escriba su correo en la caja «Correo electrónico». Es el correo que le dio el administrador, normalmente algo@his.test",
+        "Escriba su contraseña en la caja de abajo. Si quiere verla para comprobar que no se equivocó, haga clic en el ojito del extremo derecho de la caja.",
+        "Haga clic en el botón verde «Iniciar sesión».",
+        "Guarde la dirección en favoritos la primera vez. Así no tiene que escribirla nunca más."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Dice que el correo o la contraseña no son correctos.",
+          "solucion": "Revise que no esté activada la tecla de mayúsculas y que no haya un espacio al final del correo. Si sigue igual, use «¿Olvidaste tu contraseña?» arriba de la caja de contraseña. NUNCA le pida su contraseña a un compañero ni se la preste: el sistema guarda quién hizo cada cosa, y lo que usted haga con la cuenta de otra persona queda a nombre de esa persona."
+        },
+        {
+          "problema": "Dice «Demasiados intentos fallidos. Espere 1 minuto y vuelva a intentar» (o más minutos).",
+          "solucion": "Después de 5 intentos con la contraseña equivocada, el sistema deja de aceptar ese correo desde esa computadora por 1 minuto (y más tiempo si se sigue fallando). Es una protección contra quien intenta adivinar contraseñas. Espere el tiempo que indica el aviso: mientras tanto, ni la contraseña correcta entra. Si no la recuerda, no siga probando: use «¿Olvidaste tu contraseña?». Cuando entre bien, el contador vuelve a cero."
+        },
+        {
+          "problema": "Entra pero la pantalla se ve rara o incompleta.",
+          "solucion": "Cierre la pestaña, ábrala de nuevo y recargue con Ctrl+F5 (en Mac, Cmd+Shift+R). Eso obliga al navegador a traer la versión nueva."
+        },
+        {
+          "problema": "Se le cerró la sesión sola mientras trabajaba.",
+          "solucion": "Por seguridad, la sesión se cierra después de 2 horas sin actividad, y la campanita le avisa cuando pasó. Vuelva a entrar: lo que ya había guardado está guardado. Lo que estaba escribiendo sin guardar se pierde, así que en capturas largas conviene ir guardando."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Cómo se lee la pantalla",
+      "ruta": "Cualquier pantalla del sistema",
+      "descripcion": "Todas las pantallas están armadas igual. Si entiende estas cuatro zonas, ya sabe moverse por todo el sistema aunque nunca haya visto la pantalla en la que está.",
+      "pasos": [
+        "LA COLUMNA DE LA IZQUIERDA es el menú. Está siempre ahí y es por donde se llega a todo. Viene separada en grupos: «PRINCIPAL» es el trabajo del día; «GESTIÓN» son los catálogos, el dinero y los reportes; «MÁS» son cosas que se tocan de vez en cuando.",
+        "ARRIBA DE TODO, en verde, está «Entrenamiento». Ahí vive este manual y el de su puesto. Si algún día no se acuerda de cómo se hace algo, empiece por ahí en vez de preguntar.",
+        "LA BARRA DE ARRIBA tiene tres cosas: el selector de unidad (dice el nombre de su unidad), la campanita de avisos, y su nombre con su puesto. Haga clic en su nombre para cerrar sesión.",
+        "LA CAMPANITA DE AVISOS también recibe alertas que el sistema manda solo, sin que nadie las escriba: un laboratorio con valores fuera de rango, un egreso de recuperación autorizado con Aldrete por debajo del mínimo y una clasificación ASA III o mayor. Le llegan solo si usted es del equipo clínico (médico, cirujano, anestesiólogo o enfermería) y puede ver ese procedimiento. Haga clic en la alerta: se marca como leída y lo lleva directo al procedimiento que la originó.",
+        "EL SELECTOR DE UNIDAD es el que más confusiones causa. Si la clínica tiene más de una unidad, usted sólo ve lo de la unidad que esté elegida ahí. Si captura algo y «no aparece», lo primero que hay que revisar es ese selector.",
+        "EL CENTRO es la pantalla en la que está trabajando. Casi siempre el botón que crea algo nuevo está arriba a la derecha y es de color verde."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "No encuentro una opción del menú que un compañero sí tiene.",
+          "solucion": "No es un error: el menú cambia según el puesto. Cada quien ve sólo lo suyo. Si necesita algo que no ve, pídalo al administrador; no hay forma de entrarle «por la URL»."
+        },
+        {
+          "problema": "Capturé algo y no aparece en la lista.",
+          "solucion": "Dos causas, en este orden: (1) el selector de unidad de la barra de arriba está en otra unidad; (2) el filtro de fechas de la pantalla está puesto sólo en hoy y lo que busca es de otro día. Amplíe la fecha «Desde» y vuelva a filtrar."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Las ventanas emergentes",
+      "ruta": "Cualquier botón que diga «Nuevo…» o «Editar»",
+      "descripcion": "Muchas cosas no abren una pantalla nueva: abren una ventanita encima de lo que estaba viendo, con el fondo oscurecido. Se le llama ventana emergente. Mientras esté abierta, el sistema no lo deja tocar lo de atrás — y eso es a propósito: es para que termine lo que empezó.",
+      "pasos": [
+        "Para cerrarla sin guardar: haga clic en «Cancelar», o en la ✕ de la esquina superior derecha de la ventanita.",
+        "Para guardar: el botón verde de abajo a la derecha, que dice «Guardar» o «Confirmar».",
+        "Si la ventana es larga, tiene barra de desplazamiento propia: ruede la rueda del ratón CON EL CURSOR ENCIMA DE LA VENTANITA, no afuera.",
+        "Los campos con asterisco (*) son obligatorios. Si el botón de guardar no hace nada, casi siempre es que falta uno."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Le di guardar y no pasó nada.",
+          "solucion": "Suba dentro de la ventanita: seguro hay un campo obligatorio marcado en rojo que quedó vacío o mal escrito."
+        },
+        {
+          "problema": "Cerré la ventana por error y perdí lo que llevaba.",
+          "solucion": "Se pierde, no hay deshacer. En capturas largas, guarde primero con lo mínimo y complete después con «Editar»: es más seguro que llenar todo de un tirón."
+        }
+      ]
+    }
+  ]
+}

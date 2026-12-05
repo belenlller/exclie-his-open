@@ -1,0 +1,156 @@
+{
+  "slug": "admin",
+  "titulo": "Manual del Administrador",
+  "subtitulo": "Identidad de la clínica, permisos, finanzas y reportes",
+  "audiencia": "perfil",
+  "perfiles": [
+    "admin"
+  ],
+  "version": "2026-10-19",
+  "resumen": "El administrador ve todo y es quien sostiene lo que los demás usan: los catálogos, la identidad de la clínica que sale en los impresos, los permisos y los reportes. Antes de este cuadernillo conviene leer «Los catálogos: lo que se llena primero».",
+  "flujo": {
+    "recibe_de": "De la dirección de la clínica: qué se ofrece, quién trabaja y con quién hay convenio.",
+    "entrega_a": "A todo el mundo: si un catálogo o un permiso está mal, se nota aguas abajo en todas las áreas."
+  },
+  "capitulos": [
+    {
+      "id": "cap-01",
+      "titulo": "La identidad de la clínica (lo que sale en los impresos)",
+      "ruta": "Menú → Configuración",
+      "descripcion": "Todo lo que aparece en el membrete de recetas, notas y hojas sale de aquí: nombre, domicilio, teléfono, licencia sanitaria y logotipo. Es UNA sola fuente a propósito: si estuviera en dos lugares, algún día no coincidirían y el impreso saldría con datos de otra época. Desde el 02-sep-2026 las pestañas «Empresa», «Región» y «Módulos del sistema» sólo las ve un administrador: antes se le enseñaban a todo el mundo aunque nadie más pudiera guardar nada. «Mi cuenta», donde cada quien cambia su contraseña, la sigue viendo todo el personal.",
+      "pasos": [
+        "En el menú, en el grupo «MÁS», haga clic en «Configuración».",
+        "Revise nombre comercial, domicilio completo, teléfono y correos de salida.",
+        "Suba el logotipo si cambia. Se aplica a todos los impresos a la vez.",
+        "Cargue los documentos de la clínica: constancia de situación fiscal, licencias y permisos.",
+        "Guarde. Compruebe imprimiendo cualquier documento desde un expediente."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Cambié un dato y el impreso sigue igual.",
+          "solucion": "Genere el impreso de nuevo (no reimprima el PDF viejo). Si persiste, avise: puede ser caché del navegador, se resuelve con Ctrl+F5."
+        },
+        {
+          "problema": "Alguien del equipo dice que ya no ve los datos de la empresa en Configuración.",
+          "solucion": "Es correcto: esas pestañas son de administración. Esa persona sigue teniendo «Mi cuenta» para cambiar su contraseña. Si necesita consultar un dato del membrete, pídaselo a usted o imprima cualquier documento, que lo lleva al pie."
+        }
+      ]
+    },
+    {
+      "id": "cap-02",
+      "titulo": "Datos fiscales y facturación",
+      "ruta": "Menú → Config. Facturación",
+      "descripcion": "La empresa emisora con su RFC, régimen fiscal, serie y usos de CFDI. La marca comercial y la razón social que factura pueden ser distintas: aquí va la de la Constancia de Situación Fiscal. Por eso el domicilio fiscal (el de la Constancia) no es el mismo que el domicilio comercial donde se atiende: no es un error.",
+      "pasos": [
+        "En el menú, haga clic en «Config. Facturación».",
+        "Revise razón social, RFC, régimen fiscal y código postal fiscal contra la Constancia de Situación Fiscal.",
+        "Revise la licencia sanitaria COFEPRIS: se imprime al pie de todos los documentos clínicos.",
+        "Para timbrar de verdad hace falta cargar el CSD (certificado de sello digital). Mientras no esté, la pantalla funciona pero NO timbra."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "El domicilio fiscal no es donde atendemos.",
+          "solucion": "Correcto y esperado: el fiscal viene de la Constancia; el comercial (el del membrete) se captura en Configuración. Son dos datos distintos a propósito."
+        }
+      ]
+    },
+    {
+      "id": "cap-03",
+      "titulo": "Perfiles y permisos",
+      "ruta": "Menú → Perfiles de acceso",
+      "descripcion": "Un perfil es un puesto. Lo importante: los permisos los aplica el SERVIDOR. Ocultar un menú no protege nada; quitar la capacidad sí. Está detallado en el cuadernillo de catálogos, capítulo 9.",
+      "pasos": [
+        "En el menú, en el grupo «MÁS», haga clic en «Perfiles de acceso».",
+        "Elija el perfil y ajuste sus capacidades.",
+        "Abajo, asigne perfil a cada persona. No deje a nadie sin perfil.",
+        "Al dar de alta a alguien nuevo: primero su usuario, luego su perfil, luego su expediente en «Personal»."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Alguien pide acceso «sólo por hoy».",
+          "solucion": "Nunca preste cuentas. Déle la capacidad y quítesela después: así queda quién hizo qué."
+        }
+      ]
+    },
+    {
+      "id": "cap-04",
+      "titulo": "Finanzas y reportes",
+      "ruta": "Menú → Finanzas, Reportes y Reporte de Terapias",
+      "descripcion": "«Finanzas» es la vista de conjunto del dinero. «Reportes» agrupa la sábana, el corte, productividad y el directivo. «Reporte de Terapias» es el semanal de rehabilitación: cuántas pacientes asistieron y qué terapia recibieron; lo consultan dirección, médicos y enfermería.",
+      "pasos": [
+        "En el menú, haga clic en «Reportes» y elija el tipo en el selector.",
+        "Fije el periodo. Todos los reportes de montos salen del mismo motor, así que deben cuadrar entre sí; si dos no cuadran, avise.",
+        "Para el semanal de terapias, use «Reporte de Terapias» y elija la semana.",
+        "Los reportes se pueden exportar para compartirlos."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Dos reportes dan cifras distintas del mismo periodo.",
+          "solucion": "No elija «el que se ve mejor». Avise: los montos salen de un solo motor y una discrepancia es un defecto que hay que corregir, no una diferencia de criterio."
+        },
+        {
+          "problema": "El reporte de terapias sale vacío.",
+          "solucion": "Revise que los tipos de terapia estén dados de alta en Catálogos y que las sesiones se estén registrando desde el expediente."
+        }
+      ]
+    },
+    {
+      "id": "cap-05",
+      "titulo": "Tarjeta Cliente Frecuente",
+      "ruta": "Menú → Tarjetas · Admin",
+      "descripcion": "El programa de puntos: 1 punto = $1. Los servicios dan 2 % por omisión, y eso se configura servicio por servicio en el catálogo. Aquí se ve el pasivo total del programa —lo que la clínica debe en puntos— y se ajustan saldos. La tarjeta impresa lleva dos códigos: el de barras, que es el número de expediente que pistolea recepción, y un QR que abre el portal de resultados. El QR lleva la dirección pública del portal, nunca un enlace personal: una tarjeta se guarda en la cartera, se fotografía y se pierde, y un impreso no caduca.",
+      "pasos": [
+        "En el menú, haga clic en «Tarjetas · Admin».",
+        "Arriba a la derecha se lee el «Pasivo total del programa»: es dinero comprometido, conviene mirarlo seguido.",
+        "Busque una tarjeta por expediente o por nombre.",
+        "Los ajustes manuales crean o destruyen pasivo y quedan registrados con su usuario. Hay tope por operación de 500 puntos.",
+        "Dar de baja una tarjeta corta la acumulación y el canje, pero CONSERVA el saldo."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Una paciente reclama puntos que no se le acumularon.",
+          "solucion": "Revise el porcentaje del servicio en el catálogo: si está en 0, ese servicio no da puntos. Y recuerde que el canje aplica desde el cobro siguiente."
+        }
+      ]
+    },
+    {
+      "id": "cap-06",
+      "titulo": "El tablero de cada puesto",
+      "ruta": "Menú → Inicio → botón «Personalizar» de arriba a la derecha",
+      "descripcion": "El tablero de inicio muestra indicadores distintos según el PUESTO de quien entra: recepción ve caja y cobros, almacén ve existencias y caducidades, el médico ve su trabajo clínico. Cada persona puede además ajustar el suyo. Hasta el 02-sep-2026 esto se repartía por un rol antiguo y no por el puesto, y pasaba algo muy visible: cuatro personas del mismo puesto veían cuatro tableros distintos, y a una de ellas no le aparecía ninguno.",
+      "pasos": [
+        "En el menú de la izquierda, haga clic en «Inicio».",
+        "Arriba a la derecha haga clic en «Personalizar» para elegir qué indicadores quiere ver.",
+        "Marque o desmarque los que necesite y guarde. El cambio es sólo suyo, no afecta a sus compañeros.",
+        "Si quiere volver a lo que trae el puesto por omisión, quite su selección personal y el sistema vuelve a los indicadores del puesto."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Alguien entra y ve «No tienes widgets activos».",
+          "solucion": "No debería pasar: cada puesto trae indicadores por omisión. Si ocurre, revise en Perfiles de acceso que esa persona tenga puesto asignado; si no lo tiene, sus permisos y su tablero salen del rol anterior."
+        },
+        {
+          "problema": "Un indicador siempre marca cero.",
+          "solucion": "Revise el periodo de arriba y el selector de unidad. Si de plano no aplica a la clínica, quítelo con «Personalizar»: un cero permanente en pantalla hace dudar de los demás números."
+        }
+      ]
+    },
+    {
+      "id": "cap-07",
+      "titulo": "Documentos legales y consentimientos",
+      "ruta": "Menú → Doc. Legales",
+      "descripcion": "Aquí viven las plantillas del aviso de privacidad, la carta de derechos y los consentimientos (procedimiento, anestesia, ingreso). Cada cambio crea una versión nueva; los consentimientos ya generados conservan el texto con el que se firmaron.",
+      "pasos": [
+        "En el menú haga clic en «Doc. Legales».",
+        "Abra la plantilla, corrija y guarde: queda como versión nueva.",
+        "Los consentimientos que se generen a partir de ahora usan la versión nueva."
+      ],
+      "si_algo_sale_mal": [
+        {
+          "problema": "Un consentimiento firmado tiene el texto viejo.",
+          "solucion": "Es correcto: lo firmado no cambia. Solo los nuevos toman la versión nueva."
+        }
+      ]
+    }
+  ]
+}
