@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\ClinicalPhoto;
 use App\Models\Study;
 use App\Support\Subidas;
+use App\Support\ViewAccess;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -22,9 +23,20 @@ use Illuminate\Support\Facades\Storage;
  * Sirve a DOS pestañas sobre el mismo modelo, separadas por `purpose`:
  *  - «Fotografías clínicas» → `expediente` (documental, imprimible).
  *  - «Antes / Después»      → `comparativa` (set protocolizado, NO imprimible).
+ *
+ * Pestaña (6-dic-2026): cada acción exige la pestaña de su `purpose` (`exigirPestana`), la misma con
+ * la que la pantalla las muestra. Antes bastaba la sesión: quien no tenía «Antes / Después» pedía
+ * `?purpose=comparativa` y luego `/photos/{id}/file`.
  */
 class ClinicalPhotoController extends Controller
 {
+    /** 404 si el usuario no tiene la pestaña de ese `purpose` (mismo criterio que `view:` y la pantalla). */
+    private function exigirPestana(Request $request, ?string $purpose): void
+    {
+        $llave = $purpose === ClinicalPhoto::PURPOSE_COMPARATIVA ? 'proc.antes_despues' : 'proc.fotografias';
+        abort_unless(ViewAccess::allows($request->user(), $llave), 404);
+    }
+
     /**
      * Lista las fotos del procedimiento (metadatos + URL servida).
      *
@@ -35,11 +47,11 @@ class ClinicalPhotoController extends Controller
      */
     public function index(Request $request, Study $study)
     {
-        Gate::authorize('view', $study);
-
         $purpose = $request->query('purpose') === ClinicalPhoto::PURPOSE_COMPARATIVA
             ? ClinicalPhoto::PURPOSE_COMPARATIVA
             : ClinicalPhoto::PURPOSE_EXPEDIENTE;
+        $this->exigirPestana($request, $purpose);
+        Gate::authorize('view', $study);
 
         $photos = $study->photos()->where('purpose', $purpose)->with('uploader:id,name')->get()
             ->map(fn (ClinicalPhoto $p) => [
@@ -80,6 +92,7 @@ class ClinicalPhotoController extends Controller
         ]);
 
         $purpose = $validated['purpose'] ?? ClinicalPhoto::PURPOSE_EXPEDIENTE;
+        $this->exigirPestana($request, $purpose);
 
         $disk = config('filesystems.uploads_disk');
         $path = $request->file('file')->store("photos/{$study->id}", $disk);
@@ -121,6 +134,7 @@ class ClinicalPhotoController extends Controller
     public function file(Request $request, ClinicalPhoto $photo)
     {
         // Antes que la bitácora: un intento negado no es una consulta.
+        $this->exigirPestana($request, $photo->purpose);
         Gate::authorize('view', $photo->study()->firstOrFail());
 
         AuditLog::create([
@@ -152,6 +166,7 @@ class ClinicalPhotoController extends Controller
     /** Elimina una fotografía (archivo + registro), auditado. */
     public function destroy(Request $request, ClinicalPhoto $photo)
     {
+        $this->exigirPestana($request, $photo->purpose);
         Gate::authorize('view', $photo->study()->firstOrFail());
 
         $disk = Storage::disk(config('filesystems.uploads_disk'));

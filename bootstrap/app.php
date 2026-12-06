@@ -65,6 +65,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'feature.quirofano' => \App\Http\Middleware\EnsureQuirofanoEnabled::class,
             // Feature flag Expediente Quirúrgico: bloquea notas/recetas Qx en /interpretations.
             'feature.expediente_qx' => \App\Http\Middleware\EnsureExpedienteQxEnabled::class,
+            // Interruptor «Residente IA» (`residente_ia_enabled`): apagado, el chat del Residente da 404.
+            'feature.residente' => \App\Http\Middleware\EnsureResidenteEnabled::class,
             // Feature flag Inventario avanzado: bloquea proveedores/lotes/OC si está desactivado.
             'feature.inventario_avanzado' => \App\Http\Middleware\EnsureInventarioAvanzadoEnabled::class,
             // Feature flag Personal (art. 132 LFT): apaga expediente laboral, asistencia

@@ -100,6 +100,8 @@ class ProcedureFlowObjectAccessTest extends TestCase
     public function test_el_residente_ia_no_resume_a_un_paciente_ajeno(): void
     {
         AiWallet::forceCreate(['branch_id' => null, 'balance' => 1000, 'grace_limit' => 0]);
+        // Con el Residente encendido: así el candado que se prueba es el del procedimiento, no el interruptor.
+        Setting::set('residente_ia_enabled', true);
 
         $this->actingAs($this->ajeno)->postJson('/interpretations/resident-chat', [
             'study_id' => $this->study->id, 'message' => '¿Qué antecedentes tiene?',

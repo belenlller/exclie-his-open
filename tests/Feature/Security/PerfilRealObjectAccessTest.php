@@ -384,6 +384,8 @@ class PerfilRealObjectAccessTest extends TestCase
             });
         });
 
+        // Clínica con el Residente encendido en Configuración (apagado, la ruta da 404: ResidenteInterruptorTest).
+        Setting::set('residente_ia_enabled', true);
         $this->actingAs($user)->postJson('/interpretations/resident-chat', [
             'study_id' => $abierto->id, 'message' => '¿Qué procedimientos previos tiene?',
         ])->assertOk();

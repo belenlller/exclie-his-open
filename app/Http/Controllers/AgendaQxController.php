@@ -461,6 +461,22 @@ class AgendaQxController extends Controller
     }
 
     /**
+     * Unidad de Reportes y de la Bitácora (6-dic-2026). Quien no ve todas las unidades queda en la
+     * suya aunque pida otra con `?branch_id=`: mismo alcance que `scopedBranch()` en el resto de este
+     * controlador (antes la unidad pedida se usaba tal cual y la bitácora imprime pacientes). Quien ve
+     * todas conserva lo de siempre: la que pida o, sin pedir, todas si es administrador y su unidad si no.
+     */
+    private function unidadDeReporte(Request $request): ?int
+    {
+        $user = $request->user();
+        if (! $user->seesAllBranches()) {
+            return $user->scopedBranch();
+        }
+
+        return $request->integer('branch_id') ?: ($user->role?->value === 1 ? null : $user->branch_id);
+    }
+
+    /**
      * Reportes quirúrgicos: productividad por cirujano, utilización por quirófano,
      * cancelaciones, y estadísticas por procedimiento y especialidad.
      */
@@ -468,7 +484,7 @@ class AgendaQxController extends Controller
     {
         $start = $request->date('start') ?? Carbon::now()->startOfMonth();
         $end = $request->date('end') ?? Carbon::now()->endOfMonth();
-        $branchId = $request->integer('branch_id') ?: (Auth::user()?->role?->value === 1 ? null : Auth::user()?->branch_id);
+        $branchId = $this->unidadDeReporte($request);
 
         $q = Surgery::with(['surgeon', 'operatingRoom'])
             ->whereBetween('scheduled_start', [$start->copy()->startOfDay(), $end->copy()->endOfDay()]);
@@ -549,7 +565,7 @@ class AgendaQxController extends Controller
     {
         $start = $request->date('start') ?? Carbon::now()->startOfMonth();
         $end = $request->date('end') ?? Carbon::now()->endOfMonth();
-        $branchId = $request->integer('branch_id') ?: (Auth::user()?->role?->value === 1 ? null : Auth::user()?->branch_id);
+        $branchId = $this->unidadDeReporte($request);
 
         $q = Surgery::with(['patient', 'surgeon', 'anesthesiologist', 'instrumentista', 'circulante', 'operatingRoom', 'study'])
             ->whereBetween('scheduled_start', [$start->copy()->startOfDay(), $end->copy()->endOfDay()])

@@ -230,8 +230,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/interpretations', [\App\Http\Controllers\InterpretationController::class, 'store'])->middleware('can:escribir-interpretacion')->name('interpretations.store');
     // Dictado inteligente: audio → Gemini transcribe + estructura en un solo paso (preview, no persiste).
     Route::post('/interpretations/dictate', [\App\Http\Controllers\InterpretationController::class, 'dictate'])->middleware(['can:escribir-interpretacion', 'ai.balance'])->name('interpretations.dictate');
-    // El Residente: chat sobre el histórico completo del paciente.
-    Route::post('/interpretations/resident-chat', [\App\Http\Controllers\InterpretationController::class, 'residentChat'])->middleware(['can:ver-interpretaciones', 'ai.balance'])->name('interpretations.resident-chat');
+    // El Residente: chat sobre el histórico completo del paciente. Exige el interruptor de Configuración
+    // (404 si está apagado, antes de revisar saldo) y la pestaña «Residente», igual que la pantalla.
+    Route::post('/interpretations/resident-chat', [\App\Http\Controllers\InterpretationController::class, 'residentChat'])->middleware(['feature.residente', 'can:ver-interpretaciones', 'view:proc.residente', 'ai.balance'])->name('interpretations.resident-chat');
 
     // Informes médicos para aseguradoras: pantalla dividida (PDF oficial + dictado) por procedimiento.
     Route::middleware('can:ver-interpretaciones')->group(function () {
@@ -364,7 +365,9 @@ Route::middleware(['auth'])->group(function () {
 
     // Fotografías clínicas (Pre-QX / Post-QX inmediato / Seguimiento) — dato sensible, servidas
     // por controlador (privado, GCS-ready) con bitácora de acceso PHI. Requiere consentimiento.
-    Route::middleware('can:ver-interpretaciones')->group(function () {
+    // Pestañas: la galería es «Fotografías» y el set protocolizado es «Antes / Después». La ruta pide
+    // al menos una (404 si no tiene ninguna); el controlador exige la que corresponde al `purpose`.
+    Route::middleware(['can:ver-interpretaciones', 'view:proc.fotografias,proc.antes_despues'])->group(function () {
         $pc = \App\Http\Controllers\ClinicalPhotoController::class;
         Route::get('/studies/{study}/photos', [$pc, 'index'])->name('proc.photos.index');
         Route::post('/studies/{study}/photos', [$pc, 'store'])->middleware('can:editar')->name('proc.photos.store');

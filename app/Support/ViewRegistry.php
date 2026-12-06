@@ -119,7 +119,9 @@ class ViewRegistry
 
             // ── Pestañas de la App Procedimientos ────────────────────────────────
             ['key' => 'proc.interpretacion', 'label' => 'Diagnóstico', 'group' => 'Procedimientos', 'feature' => null, 'gate' => 'ver-interpretaciones', 'roles' => $ALL],
-            ['key' => 'proc.residente', 'label' => 'Residente (práctica)', 'group' => 'Procedimientos', 'feature' => null, 'gate' => 'ver-interpretaciones', 'roles' => $ALL],
+            // La pestaña es el chat del Residente IA: el interruptor de Configuración la oculta (6-dic-2026;
+            // antes `feature` era null y el interruptor no ocultaba nada aunque Configuración lo dijera).
+            ['key' => 'proc.residente', 'label' => 'Residente (práctica)', 'group' => 'Procedimientos', 'feature' => 'residente_ia_enabled', 'gate' => 'ver-interpretaciones', 'roles' => $ALL],
             // 'proc.imagenes' (DICOM/PACS) NO se registra a propósito: es radiología, ya des-expuesta
             // en la Fase 2. El tab existe en el frontend (ALL_PROC_TABS) por herencia
             // del RIS de origen pero debe seguir oculto aquí.
