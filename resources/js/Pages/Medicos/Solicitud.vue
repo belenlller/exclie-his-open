@@ -30,6 +30,9 @@ const props = defineProps({
 const page = usePage();
 const puedeAprobar = computed(() => page.props.auth?.caps?.['menu.medicos']?.crear === true);
 const puedeRechazar = computed(() => page.props.auth?.caps?.['menu.medicos']?.editar === true);
+// Listar, aprobar y rechazar es solo de administración; el servidor lo exige.
+// «Agregar un documento» sigue con su capacidad de siempre (`puedeAprobar`).
+const esAdmin = computed(() => !!page.props.auth?.can?.es_admin);
 const flash = computed(() => page.props.flash?.success);
 const errorAprobar = computed(() => page.props.errors?.aprobar);
 
@@ -135,7 +138,7 @@ const bloques = computed(() => [
 
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <Button variant="ghost" size="sm" @click="router.get('/medicos/solicitudes')">← Solicitudes</Button>
+          <Button v-if="esAdmin" variant="ghost" size="sm" @click="router.get('/medicos/solicitudes')">← Solicitudes</Button>
           <h1 class="mt-1 text-xl font-semibold text-foreground">
             #{{ s.id }} · {{ s.name }}
             <Badge class="ml-2" tone="neutral">{{ kindLabel }}</Badge>
@@ -143,7 +146,7 @@ const bloques = computed(() => [
           </h1>
           <p class="text-xs text-muted-foreground">Recibida {{ recibida || '—' }}</p>
         </div>
-        <div v-if="puedeResolver" class="flex gap-2">
+        <div v-if="puedeResolver && esAdmin" class="flex gap-2">
           <Button v-if="puedeRechazar" variant="destructive" :disabled="procesando" @click="rechazoAbierto = true">
             <XCircle class="h-4 w-4" /> Rechazar
           </Button>
@@ -156,7 +159,7 @@ const bloques = computed(() => [
       <!-- Lo que falta para poder aprobar, dicho antes del clic. -->
       <div v-if="puedeResolver && faltantes.length" class="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
         <strong>Falta:</strong> {{ faltantes.join(' · ') }}.
-        <span v-if="puedeAprobar" class="block text-amber-800">
+        <span v-if="puedeAprobar && esAdmin" class="block text-amber-800">
           Se puede aprobar así, con lo que mandó: queda anotado lo que faltó y se sube después en su ficha.
           Si ya te lo mandó por otro medio, súbelo abajo, en «Agregar un documento».
         </span>

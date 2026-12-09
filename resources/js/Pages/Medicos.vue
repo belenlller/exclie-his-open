@@ -32,6 +32,8 @@ const caps = computed(() => page.props.auth?.caps?.['menu.medicos'] ?? {});
 const puedeCrear = computed(() => caps.value.crear === true);
 const puedeEditar = computed(() => caps.value.editar === true);
 const puedeEliminar = computed(() => caps.value.eliminar === true);
+// Las solicitudes del registro público las lista y resuelve solo administración.
+const esAdmin = computed(() => !!page.props.auth?.can?.es_admin);
 
 // ── Filtros ────────────────────────────────────────────────────────────────
 const filtroTipo = ref(props.filtros.tipo ?? '');
@@ -227,7 +229,7 @@ const pesoLegible = (bytes) => {
         </div>
         <div class="flex flex-wrap gap-2">
           <!-- Solicitudes del registro público: el número dice si hay algo que revisar. -->
-          <Button variant="outline" @click="router.get('/medicos/solicitudes')">
+          <Button v-if="esAdmin" variant="outline" @click="router.get('/medicos/solicitudes')">
             <ClipboardCheck class="h-4 w-4" /> Solicitudes
             <span v-if="solicitudesPendientes" class="ml-1 rounded-full bg-amber-100 px-2 text-xs font-semibold text-amber-800">{{ solicitudesPendientes }}</span>
           </Button>

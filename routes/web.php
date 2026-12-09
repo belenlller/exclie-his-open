@@ -754,13 +754,16 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/', [\App\Http\Controllers\DoctorController::class, 'index'])->name('index')->middleware('view:menu.medicos');
         // SOLICITUDES DE CREDENCIALIZACIÓN — la cerradura de la puerta pública `/registro`.
         // Van ANTES de `/{doctor}`: si no, «solicitudes» se leería como el id de un médico.
-        Route::get('/solicitudes', [\App\Http\Controllers\CredentialRequestController::class, 'index'])->name('solicitudes.index')->middleware('view:menu.medicos');
+        // Listar, aprobar y rechazar: SOLO administración (`can:es-admin`).
+        // Aprobar crea la cuenta de acceso de la persona y muestra su contraseña temporal, y dar
+        // de alta cuentas ya era solo de administración (Catálogos › Usuarios).
+        Route::get('/solicitudes', [\App\Http\Controllers\CredentialRequestController::class, 'index'])->name('solicitudes.index')->middleware(['can:es-admin', 'view:menu.medicos']);
         Route::get('/solicitudes/{solicitud}', [\App\Http\Controllers\CredentialRequestController::class, 'show'])->name('solicitudes.show')->middleware('view:menu.medicos');
         Route::get('/solicitudes/{solicitud}/documentos/{document}', [\App\Http\Controllers\CredentialRequestController::class, 'download'])->name('solicitudes.download')->middleware('view:menu.medicos');
         // La clínica agrega lo que la persona no subió (p. ej. la fotografía), mientras está pendiente.
         Route::post('/solicitudes/{solicitud}/documentos', [\App\Http\Controllers\CredentialRequestController::class, 'storeDocument'])->name('solicitudes.documentos.store')->middleware(['can:gestionar-medicos', 'cap:menu.medicos,crear']);
-        Route::post('/solicitudes/{solicitud}/aprobar', [\App\Http\Controllers\CredentialRequestController::class, 'approve'])->name('solicitudes.approve')->middleware(['can:gestionar-medicos', 'cap:menu.medicos,crear']);
-        Route::post('/solicitudes/{solicitud}/rechazar', [\App\Http\Controllers\CredentialRequestController::class, 'reject'])->name('solicitudes.reject')->middleware(['can:gestionar-medicos', 'cap:menu.medicos,editar']);
+        Route::post('/solicitudes/{solicitud}/aprobar', [\App\Http\Controllers\CredentialRequestController::class, 'approve'])->name('solicitudes.approve')->middleware(['can:es-admin', 'can:gestionar-medicos', 'cap:menu.medicos,crear']);
+        Route::post('/solicitudes/{solicitud}/rechazar', [\App\Http\Controllers\CredentialRequestController::class, 'reject'])->name('solicitudes.reject')->middleware(['can:es-admin', 'can:gestionar-medicos', 'cap:menu.medicos,editar']);
         Route::get('/{doctor}', [\App\Http\Controllers\DoctorController::class, 'show'])->name('show')->middleware('view:menu.medicos');
         Route::post('/', [\App\Http\Controllers\DoctorController::class, 'store'])->name('store')->middleware(['can:gestionar-medicos', 'cap:menu.medicos,crear']);
         Route::put('/{doctor}', [\App\Http\Controllers\DoctorController::class, 'update'])->name('update')->middleware(['can:gestionar-medicos', 'cap:menu.medicos,editar']);

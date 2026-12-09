@@ -136,8 +136,9 @@ class HandleInertiaRequests extends Middleware
             // Pendientes que esperan a alguien (26-oct): el número va en el menú lateral, junto a
             // la entrada que los resuelve. Dos médicos del registro público esperaron más de un
             // mes porque el aviso sólo existía DENTRO de Médicos. Sólo lo ve quien puede entrar.
+            // Las solicitudes las resuelve solo administración (`es-admin`).
             'menuBadges' => fn () => $request->user() ? array_filter([
-                'menu.medicos' => \App\Support\ViewAccess::allows($request->user(), 'menu.medicos')
+                'menu.medicos' => \App\Support\ViewAccess::allows($request->user(), 'menu.medicos') && $request->user()->can('es-admin')
                     ? \App\Models\CredentialRequest::where('status', 'pendiente')->count() : 0,
                 'menu.pacientes' => \App\Support\ViewAccess::allows($request->user(), 'menu.pacientes')
                     ? \App\Models\PatientRegistration::where('status', 'enviado')->count() : 0,

@@ -60,7 +60,9 @@ class DoctorController extends Controller
             // Solicitudes de credencialización pendientes (registro público). El número va en
             // el botón para que nadie tenga que entrar a ver si hay algo.
             'consultorios' => \App\Models\ConsultingRoom::active()->orderBy('sort_order')->orderBy('name')->get(['id', 'name']),
-            'solicitudesPendientes' => \App\Models\CredentialRequest::where('status', 'pendiente')->count(),
+            // Solo para administración, que es quien las resuelve.
+            'solicitudesPendientes' => $request->user()->can('es-admin')
+                ? \App\Models\CredentialRequest::where('status', 'pendiente')->count() : 0,
         ]);
     }
 

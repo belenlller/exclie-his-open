@@ -34,11 +34,18 @@ use Inertia\Response;
  *
  * Los datos bancarios y fiscales de la solicitud van tras la misma vista que en `doctors`
  * (`medicos.bancarios`): un documento no puede ser más público que el campo que contiene.
+ *
+ * Listar, aprobar y rechazar es SOLO de administración (gate `es-admin`):
+ * aprobar da de alta una cuenta de acceso y muestra su contraseña temporal, y las cuentas las
+ * da de alta administración. Antes bastaba `gestionar-medicos`, que también tienen Admisión,
+ * Recepción, Técnico, Capturista y Administrativo.
  */
 class CredentialRequestController extends Controller
 {
     public function index(Request $request): Response
     {
+        $this->soloAdministracion($request);
+
         $estado = $request->input('estado', 'pendiente');
         $estado = array_key_exists($estado, CredentialRequest::STATUSES) ? $estado : 'pendiente';
 
@@ -191,6 +198,7 @@ class CredentialRequestController extends Controller
      */
     public function approve(Request $request, CredentialRequest $solicitud)
     {
+        $this->soloAdministracion($request);
         abort_unless($solicitud->status === 'pendiente', 422, 'Esta solicitud ya fue resuelta.');
 
         $solicitud->load('documents');
@@ -304,6 +312,7 @@ class CredentialRequestController extends Controller
 
     public function reject(Request $request, CredentialRequest $solicitud)
     {
+        $this->soloAdministracion($request);
         abort_unless($solicitud->status === 'pendiente', 422, 'Esta solicitud ya fue resuelta.');
 
         $data = $request->validate([
@@ -324,6 +333,16 @@ class CredentialRequestController extends Controller
     }
 
     // ── Ayudantes ────────────────────────────────────────────────────────────
+
+    /**
+     * Defensa en profundidad: la ruta ya exige `can:es-admin`, pero si alguien mueve la ruta o
+     * le quita el middleware, aprobar seguiría creando cuentas y mostrando su contraseña.
+     */
+    private function soloAdministracion(Request $request): void
+    {
+        abort_unless($request->user()?->can('es-admin'), 403,
+            'Solo administración lista, aprueba o rechaza las solicitudes de registro.');
+    }
 
     /** El expediente credencializado que corresponde a la solicitud: existente por cédula, o nuevo. */
     private function expedienteDesde(CredentialRequest $s): Doctor
